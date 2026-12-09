@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לוח בית הכנסת הדיגיטלי</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #091326;
+      --bg-card: rgba(16, 31, 61, 0.82);
+      --gold: #d4af37;
+      --gold-light: #f5d77f;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --border-gold: rgba(212, 175, 55, 0.45);
+    }
+
+    body.theme-royal-blue {
+      --bg-main: radial-gradient(circle at top, #132852 0%, #070e1d 100%);
+      --bg-card: rgba(15, 29, 58, 0.85);
+      --gold: #d4af37;
+      --gold-light: #fde08d;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+    }
+    body.theme-bordeaux-gold {
+      --bg-main: radial-gradient(circle at top, #4a0e1c 0%, #21050b 100%);
+      --bg-card: rgba(58, 12, 23, 0.85);
+      --gold: #e5be53;
+      --gold-light: #fff0b3;
+      --text-main: #fffaf0;
+      --text-muted: #f3d6dc;
+    }
+    body.theme-jerusalem-stone {
+      --bg-main: linear-gradient(135deg, #f5efe6 0%, #e6dcc8 100%);
+      --bg-card: rgba(255, 252, 247, 0.92);
+      --gold: #9a6b21;
+      --gold-light: #784f12;
+      --text-main: #292218;
+      --text-muted: #5c503e;
+      --border-gold: rgba(154, 107, 33, 0.4);
+    }
+    body.theme-parchment {
+      --bg-main: radial-gradient(circle, #ebd9b4 0%, #cfb382 100%);
+      --bg-card: rgba(250, 241, 222, 0.9);
+      --gold: #7c4a15;
+      --gold-light: #5c340b;
+      --text-main: #2b1806;
+      --text-muted: #593b1d;
+      --border-gold: rgba(124, 74, 21, 0.45);
+    }
+    body.theme-emerald-gold {
+      --bg-main: radial-gradient(circle at top, #0c3b2e 0%, #041c15 100%);
+      --bg-card: rgba(10, 48, 37, 0.85);
+      --gold: #dfb84c;
+      --gold-light: #fce69c;
+      --text-main: #ffffff;
+      --text-muted: #cce3dc;
+    }
+
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .font-torah { font-family: 'Frank Ruhl Libre', serif; }
+    .card-syn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .gold-text { color: var(--gold-light); }
+    .gold-border { border-color: var(--border-gold); }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .ticker-animate {
+      display: inline-block;
+      white-space: nowrap;
+      animation: tickerMove 28s linear infinite;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    }
+    .candle-flame { animation: flameFlicker 1.6s infinite ease-in-out; transform-origin: bottom center; }
+    .slide-fade { transition: opacity 0.5s ease-in-out; }
+  </style>
+</head>
+<body class="theme-royal-blue h-screen w-screen flex flex-col justify-between p-4 md:p-6 relative">
+
+  <div id="ornaments-layer" class="pointer-events-none fixed inset-2 z-20">
+    <svg class="w-24 h-24 absolute top-0 right-0 text-[var(--gold)] opacity-80" viewBox="0 0 100 100" fill="none">
+      <path d="M95 5 H35 C20 5 15 15 15 25 C15 32 22 35 28 30 C32 26 28 20 23 22 M95 5 V65 C95 80 85 85 75 85 C68 85 65 78 70 72 C74 68 80 72 78 77 M85 15 H45 M85 15 V55" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="85" cy="15" r="4" fill="currentColor"/>
+    </svg>
+    <svg class="w-24 h-24 absolute top-0 left-0 text-[var(--gold)] opacity-80 -scale-x-100" viewBox="0 0 100 100" fill="none">
+      <path d="M95 5 H35 C20 5 15 15 15 25 C15 32 22 35 28 30 C32 26 28 20 23 22 M95 5 V65 C95 80 85 85 75 85 C68 85 65 78 70 72 C74 68 80 72 78 77 M85 15 H45 M85 15 V55" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="85" cy="15" r="4" fill="currentColor"/>
+    </svg>
+    <svg class="w-24 h-24 absolute bottom-0 right-0 text-[var(--gold)] opacity-80 -scale-y-100" viewBox="0 0 100 100" fill="none">
+      <path d="M95 5 H35 C20 5 15 15 15 25 C15 32 22 35 28 30 C32 26 28 20 23 22 M95 5 V65 C95 80 85 85 75 85 C68 85 65 78 70 72 C74 68 80 72 78 77 M85 15 H45 M85 15 V55" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="85" cy="15" r="4" fill="currentColor"/>
+    </svg>
+    <svg class="w-24 h-24 absolute bottom-0 left-0 text-[var(--gold)] opacity-80 -scale-x-100 -scale-y-100" viewBox="0 0 100 100" fill="none">
+      <path d="M95 5 H35 C20 5 15 15 15 25 C15 32 22 35 28 30 C32 26 28 20 23 22 M95 5 V65 C95 80 85 85 75 85 C68 85 65 78 70 72 C74 68 80 72 78 77 M85 15 H45 M85 15 V55" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="85" cy="15" r="4" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div id="activation-overlay" class="fixed inset-0 bg-slate-950/95 z-50 flex items-center justify-center p-6">
+    <div class="max-w-md w-full bg-slate-900 border-2 border-amber-500/50 rounded-3xl p-8 text-center shadow-2xl">
+      <div class="text-5xl mb-3">👑</div>
+      <h1 class="text-3xl font-torah font-bold text-amber-300">הפעלת מסך בית הכנסת</h1>
+      <p class="text-slate-400 text-sm mt-2 mb-6">הזן את קוד התצוגה (TV Code) של בית הכנסת. המסך יישמר מחובר אוטומטית.</p>
+      <form id="tv-activate-form" class="space-y-4">
+        <input type="text" id="tv-code-input" required placeholder="למשל: TV-A1B2" class="w-full py-4 px-5 rounded-2xl bg-slate-950 border border-slate-700 text-center font-mono text-2xl font-bold text-amber-400 uppercase tracking-widest focus:border-amber-400 focus:outline-none">
+        <div id="tv-err" class="text-rose-400 text-sm hidden bg-rose-950/70 border border-rose-500/40 p-2.5 rounded-xl"></div>
+        <button type="submit" id="tv-activate-btn" class="w-full py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xl transition cursor-pointer">
+          חבר מסך והפעל לוח
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="suspended-overlay" class="fixed inset-0 bg-slate-950/95 z-40 hidden items-center justify-center p-8 text-center">
+    <div class="max-w-lg bg-slate-900 border-2 border-rose-500/50 rounded-3xl p-10">
+      <div class="text-5xl mb-4">⚠️</div>
+      <h2 class="text-3xl font-bold text-white mb-2">המנוי של לוח זה מושהה</h2>
+      <p class="text-slate-300 text-lg">נא ליצור קשר עם ספק המערכת לחידוש והפעלת הלוח מחדש.</p>
+    </div>
+  </div>
+
+  <header class="card-syn rounded-2xl px-8 py-4 flex items-center justify-between relative z-10">
+    <div class="text-right space-y-1">
+      <div id="parasha-name" class="font-torah text-2xl md:text-3xl font-bold gold-text">טוען פרשה...</div>
+      <div id="hebrew-date" class="text-base md:text-lg font-medium opacity-90">טוען תאריך עברי...</div>
+    </div>
+
+    <div class="text-center flex flex-col items-center">
+      <svg id="crown-icon" class="w-12 h-9 text-[var(--gold)] mb-1" viewBox="0 0 64 44" fill="currentColor">
+        <path d="M4 36L8 12L21 24L32 6L43 24L56 12L60 36H4ZM8 40H56V44H8V40Z"/>
+      </svg>
+      <div class="text-xs tracking-widest opacity-80">בס״ד</div>
+      <h1 id="board-syn-name" class="font-torah text-3xl md:text-5xl font-black gold-text tracking-wide">בית הכנסת</h1>
+    </div>
+
+    <div class="text-left">
+      <div id="live-clock" class="font-mono text-4xl md:text-5xl font-extrabold gold-text tracking-wider">00:00:00</div>
+      <div id="gregorian-date" class="text-sm md:text-base opacity-80 mt-0.5">--/--/----</div>
+    </div>
+  </header>
+
+  <main class="flex-1 grid grid-cols-12 gap-5 my-4 overflow-hidden relative z-10">
+    <aside class="col-span-4 card-syn rounded-2xl p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b gold-border pb-2.5 mb-3">
+          <h2 class="font-torah text-2xl font-bold gold-text">זמני היום</h2>
+          <span id="city-label" class="text-xs px-2.5 py-0.5 rounded-full border gold-border opacity-80">ירושלים</span>
+        </div>
+        <div id="zmanim-list" class="space-y-2 text-base md:text-lg"></div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t gold-border">
+        <div class="text-xs font-bold gold-text mb-1">❖ דבר תורה / הלכה יומית</div>
+        <p id="daily-halacha-box" class="text-sm leading-relaxed opacity-95"></p>
+      </div>
+    </aside>
+
+    <section class="col-span-8 card-syn rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+      <div id="slide-container" class="flex-1 flex flex-col justify-center slide-fade"></div>
+
+      <div class="flex items-center justify-between pt-3 border-t gold-border text-xs opacity-80">
+        <div id="slide-dots" class="flex gap-2"></div>
+        <div id="reset-tv-btn" title="לחיצה כפולה לאיפוס קוד מסך" class="cursor-pointer">
+          מופעל ע״י מערכת לוחות בתי כנסת
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="card-syn rounded-xl py-2.5 px-4 overflow-hidden relative z-10 flex items-center">
+    <span class="px-3 py-0.5 rounded-lg bg-[var(--gold)] text-slate-950 font-extrabold text-sm ml-4 shrink-0">הודעות</span>
+    <div class="overflow-hidden flex-1">
+      <div id="ticker-content" class="ticker-animate text-lg font-bold gold-text">
+        ברוכים הבאים לבית הכנסת
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyATsCdD_7cuKu44Gr99_d0gdjKUcu91udw",
+      authDomain: "betkneset-44b30.firebaseapp.com",
+      databaseURL: "https://betkneset-44b30-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "betkneset-44b30",
+      storageBucket: "betkneset-44b30.firebasestorage.app",
+      messagingSenderId: "232360467513",
+      appId: "1:232360467513:web:bd0c87cb3ab33d3a6341e8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app, firebaseConfig.databaseURL);
+
+    const cityLabelsHe = {
+      "Jerusalem": "ירושלים", "Bnei Brak": "בני ברק", "Tel Aviv": "תל אביב", "Haifa": "חיפה",
+      "Ashdod": "אשדוד", "Beer Sheva": "באר שבע", "Netanya": "נתניה", "Petah Tikva": "פתח תקווה",
+      "Rishon LeZion": "ראשון לציון", "Modiin Illit": "מודיעין עילית", "Beitar Illit": "ביתר עילית",
+      "Elad": "אלעד", "Safed": "צפת", "Tiberias": "טבריה", "Rehovot": "רחובות"
+    };
+
+    const cityGeoIds = {
+      "Jerusalem": 281184, "Bnei Brak": 295514, "Tel Aviv": 293397, "Haifa": 294801,
+      "Ashdod": 295629, "Beer Sheva": 295530, "Netanya": 294071, "Petah Tikva": 293918,
+      "Rishon LeZion": 293703, "Modiin Illit": 6693679, "Beitar Illit": 6693673,
+      "Elad": 6693675, "Safed": 293825, "Tiberias": 293322, "Rehovot": 293725
+    };
+
+    let synDocId = null;
+    let currentData = null;
+    let slides = [];
+    let slideIndex = 0;
+    let slideTimer = null;
+    let loadedCity = null;
+
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('he-IL', { hour12: false });
+      document.getElementById('gregorian-date').textContent = now.toLocaleDateString('he-IL');
+    }, 1000);
+
+    const savedTvCode = localStorage.getItem('syn_tv_code');
+    if (savedTvCode) {
+      document.getElementById('tv-code-input').value = savedTvCode;
+      connectDisplay(savedTvCode);
+    }
+
+    document.getElementById('tv-activate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = document.getElementById('tv-code-input').value.trim().toUpperCase();
+      connectDisplay(code);
+    });
+
+    async function connectDisplay(code) {
+      const errEl = document.getElementById('tv-err');
+      const btn = document.getElementById('tv-activate-btn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = "מחבר מסך...";
+
+      try {
+        const snap = await get(ref(db, "synagogues"));
+        const all = snap.val() || {};
+        const found = Object.entries(all).find(([_, d]) => (d.displayCode || '').toUpperCase() === code);
+
+        if (!found) {
+          errEl.textContent = "קוד תצוגה (" + code + ") לא נמצא במערכת.";
+          errEl.classList.remove('hidden');
+          localStorage.removeItem('syn_tv_code');
+          return;
+        }
+
+        synDocId = found[0];
+        localStorage.setItem('syn_tv_code', code);
+        document.getElementById('activation-overlay').classList.add('hidden');
+
+        const sendHeartbeat = () => {
+          update(ref(db, "synagogues/" + synDocId), { lastSeen: Date.now() }).catch(() => {});
+        };
+        sendHeartbeat();
+        setInterval(sendHeartbeat, 60000);
+
+        onValue(ref(db, "synagogues/" + synDocId), (docSnap) => {
+          if (!docSnap.exists()) return;
+          currentData = docSnap.val();
+          applyBoardState();
+        });
+      } catch (err) {
+        errEl.textContent = "שגיאה בחיבור: " + (err.message || err);
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "חבר מסך והפעל לוח";
+      }
+    }
+
+    document.getElementById('reset-tv-btn').addEventListener('dblclick', () => {
+      if (confirm("האם לנתק את המסך מקוד בית הכנסת הנוכחי?")) {
+        localStorage.removeItem('syn_tv_code');
+        location.reload();
+      }
+    });
+
+    function applyBoardState() {
+      const suspEl = document.getElementById('suspended-overlay');
+      if (currentData.status !== 'active') {
+        suspEl.classList.remove('hidden');
+        suspEl.classList.add('flex');
+        return;
+      } else {
+        suspEl.classList.add('hidden');
+        suspEl.classList.remove('flex');
+      }
+
+      document.body.className = `theme-${currentData.theme || 'royal-blue'} h-screen w-screen flex flex-col justify-between p-4 md:p-6 relative`;
+      const orn = currentData.ornamentStyle || 'classic-gold';
+      document.getElementById('ornaments-layer').style.display = (orn === 'minimal') ? 'none' : 'block';
+      document.getElementById('crown-icon').style.display = (orn === 'classic-gold') ? 'block' : 'none';
+
+      document.getElementById('board-syn-name').textContent = currentData.name || 'בית הכנסת';
+      document.getElementById('city-label').textContent = cityLabelsHe[currentData.city] || 'ירושלים';
+      document.getElementById('daily-halacha-box').textContent = currentData.dailyHalacha || '';
+      document.getElementById('ticker-content').textContent = currentData.tickerText || '';
+
+      if (loadedCity !== currentData.city) {
+        loadedCity = currentData.city;
+        fetchZmanim(currentData.city || 'Jerusalem');
+      }
+
+      buildSlides();
+    }
+
+    async function fetchZmanim(city) {
+      const geonameid = cityGeoIds[city] || 281184;
+      const today = new Date().toISOString().split('T')[0];
+      try {
+        const [zmanRes, hebRes, hDateRes] = await Promise.all([
+          fetch(`https://www.hebcal.com/zmanim?cfg=json&geonameid=${geonameid}&date=${today}`).then(r => r.json()),
+          fetch(`https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&year=now&month=x&ss=on&mf=on&c=on&geonameid=${geonameid}&lg=he`).then(r => r.json()),
+          fetch(`https://www.hebcal.com/converter?cfg=json&date=${today}&g2h=1`).then(r => r.json())
+        ]);
+
+        const fmt = (iso) => iso ? new Date(iso).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : '--:--';
+        const t = zmanRes.times || {};
+        const items = [
+          { name: "עלות השחר", val: fmt(t.alotHaShachar) },
+          { name: "הנץ החמה", val: fmt(t.sunrise) },
+          { name: "סוף זמן ק״ש (מג״א)", val: fmt(t.sofZmanShmaMGA) },
+          { name: "סוף זמן ק״ש (גר״א)", val: fmt(t.sofZmanShma) },
+          { name: "סוף זמן תפילה", val: fmt(t.sofZmanTfilla) },
+          { name: "חצות היום", val: fmt(t.chatzot) },
+          { name: "מנחה גדולה", val: fmt(t.minchaGedola) },
+          { name: "פלג המנחה", val: fmt(t.plagHaMincha) },
+          { name: "שקיעת החמה", val: fmt(t.sunset) },
+          { name: "צאת הכוכבים", val: fmt(t.tzeit7083deg) }
+        ];
+
+        document.getElementById('zmanim-list').innerHTML = items.map(i => `
+          <div class="flex justify-between items-center py-1 border-b border-white/10">
+            <span class="opacity-90">${i.name}</span>
+            <span class="font-mono font-bold gold-text">${i.val}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('hebrew-date').textContent = hDateRes.hebrew || '';
+        const parashaItem = (hebRes.items || []).find(x => x.category === 'parashat' && new Date(x.date) >= new Date(Date.now() - 86400000));
+        document.getElementById('parasha-name').textContent = parashaItem ? parashaItem.hebrew : 'שבת שלום';
+      } catch (e) {
+        console.error("שגיאה בטעינת זמני היום", e);
+      }
+    }
+
+    function buildSlides() {
+      slides = [];
+
+      if (currentData.prayers && currentData.prayers.length > 0) {
+        slides.push({
+          html: `
+            <div class="h-full flex flex-col">
+              <h2 class="font-torah text-4xl font-black gold-text text-center border-b gold-border pb-4 mb-6">זמני התפילות</h2>
+              <div class="grid grid-cols-1 gap-3.5 flex-1 content-center">
+                ${currentData.prayers.map(p => `
+                  <div class="flex items-center justify-between px-6 py-3.5 rounded-xl bg-black/20 border gold-border">
+                    <div>
+                      <div class="text-2xl font-bold">${p.title}</div>
+                      ${p.note ? `<div class="text-sm opacity-80">${p.note}</div>` : ''}
+                    </div>
+                    <div class="font-mono text-3xl font-extrabold gold-text">${p.time}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `
+        });
+      }
+
+      if (currentData.lessons && currentData.lessons.length > 0) {
+        slides.push({
+          html: `
+            <div class="h-full flex flex-col">
+              <h2 class="font-torah text-4xl font-black gold-text text-center border-b gold-border pb-4 mb-6">שיעורי תורה קבועים</h2>
+              <div class="grid grid-cols-1 gap-4 flex-1 content-center">
+                ${currentData.lessons.map(l => `
+                  <div class="px-6 py-4 rounded-xl bg-black/20 border gold-border flex items-center justify-between">
+                    <div>
+                      <div class="text-2xl font-bold gold-text">${l.title}</div>
+                      <div class="text-lg opacity-90 mt-0.5">מגיד השיעור: <strong>${l.rabbi}</strong></div>
+                    </div>
+                    <div class="text-xl font-bold px-4 py-2 rounded-xl bg-[var(--gold)] text-slate-950">${l.schedule}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `
+        });
+      }
+
+      if (currentData.flyers && currentData.flyers.length > 0) {
+        currentData.flyers.forEach(f => {
+          slides.push({
+            html: `
+              <div class="h-full flex flex-col items-center justify-center">
+                <img src="${f.image}" class="max-h-[68vh] w-auto rounded-2xl shadow-2xl border-2 gold-border object-contain">
+                ${f.title ? `<div class="mt-3 text-xl font-bold gold-text">${f.title}</div>` : ''}
+              </div>
+            `
+          });
+        });
+      }
+
+      if (currentData.memorials && currentData.memorials.length > 0) {
+        slides.push({
+          html: `
+            <div class="h-full flex flex-col">
+              <h2 class="font-torah text-4xl font-black gold-text text-center border-b gold-border pb-4 mb-6">לעילוי נשמת יקירי הקהילה</h2>
+              <div class="grid grid-cols-2 gap-4 flex-1 content-center">
+                ${currentData.memorials.map(m => `
+                  <div class="p-4 rounded-xl bg-black/25 border gold-border flex items-center gap-4">
+                    <div class="text-3xl candle-flame">🕯️</div>
+                    <div>
+                      <div class="text-xl font-bold">${m.name}</div>
+                      <div class="text-sm gold-text">${m.date || 'ת.נ.צ.ב.ה'}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `
+        });
+      }
+
+      if (slides.length === 0) {
+        slides.push({
+          html: `<div class="text-center font-torah text-4xl gold-text">ברוכים הבאים לבית הכנסת</div>`
+        });
+      }
+
+      startSlideShow();
+    }
+
+    function startSlideShow() {
+      if (slideTimer) clearInterval(slideTimer);
+      if (slideIndex >= slides.length) slideIndex = 0;
+      renderCurrentSlide();
+
+      const durationMs = (currentData.slideDuration || 10) * 1000;
+      slideTimer = setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        renderCurrentSlide();
+      }, durationMs);
+    }
+
+    function renderCurrentSlide() {
+      const container = document.getElementById('slide-container');
+      container.style.opacity = 0;
+      setTimeout(() => {
+        container.innerHTML = slides[slideIndex].html;
+        container.style.opacity = 1;
+      }, 200);
+
+      document.getElementById('slide-dots').innerHTML = slides.map((_, idx) => `
+        <span class="w-2.5 h-2.5 rounded-full transition-all ${idx === slideIndex ? 'bg-[var(--gold)] w-6' : 'bg-white/30'}"></span>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
