@@ -16,23 +16,20 @@
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
     <div class="glass max-w-md w-full rounded-2xl p-8 shadow-2xl">
       <div class="text-center mb-8">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 mb-4 border border-amber-500/30 text-3xl">
-          🔐
-        </div>
         <h1 class="text-2xl font-bold text-white">מערכת ניהול לקוחות (CRM)</h1>
         <p class="text-slate-400 text-sm mt-1">התחברות למנהל המערכת הראשי</p>
       </div>
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-sm text-slate-300 mb-1">אימייל מנהל</label>
-          <input type="email" id="admin-email" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:border-amber-400 focus:outline-none" placeholder="admin@example.com">
+          <input type="email" id="admin-email" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
         </div>
         <div>
           <label class="block text-sm text-slate-300 mb-1">סיסמה</label>
-          <input type="password" id="admin-pass" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:border-amber-400 focus:outline-none" placeholder="••••••••">
+          <input type="password" id="admin-pass" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
         </div>
         <div id="login-error" class="text-rose-400 text-sm hidden"></div>
-        <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-lg transition cursor-pointer">
+        <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg transition cursor-pointer">
           כניסה למערכת
         </button>
       </form>
@@ -42,14 +39,12 @@
   <div id="crm-dashboard" class="hidden max-w-7xl mx-auto p-4 md:p-8">
     <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800 mb-8">
       <div>
-        <h1 class="text-2xl md:text-3xl font-extrabold text-white flex items-center gap-3">
-          <span class="text-amber-400">❖</span> ניהול רשת לוחות בתי כנסת
-        </h1>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white">ניהול רשת לוחות בתי כנסת</h1>
         <p class="text-slate-400 text-sm mt-1">הקמת לקוחות, הנפקת קודי הפעלה, ניטור מסכים חיים ובקרת מנויים</p>
       </div>
       <div class="flex items-center gap-3">
-        <button type="button" id="btn-new-client" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg flex items-center gap-2 transition cursor-pointer">
-          <span>+ הוסף בית כנסת חדש</span>
+        <button type="button" id="btn-new-client" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-lg transition cursor-pointer">
+          + הוסף בית כנסת חדש
         </button>
         <button type="button" id="btn-logout" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm transition cursor-pointer">
           יציאה
@@ -93,7 +88,7 @@
           <thead>
             <tr class="bg-slate-900/90 text-slate-400 text-xs uppercase border-b border-slate-800">
               <th class="p-4">בית הכנסת ועיר</th>
-              <th class="p-4">פרטי גבאי</th>
+              <th class="p-4">פרטי גבאי וקשר מהיר</th>
               <th class="p-4">קוד מסך (TV)</th>
               <th class="p-4">קוד ניהול (גבאי)</th>
               <th class="p-4">חיבור מסך</th>
@@ -120,11 +115,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1">שם בית הכנסת *</label>
-            <input type="text" id="f-name" required placeholder="למשל: היכל שלמה" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
+            <input type="text" id="f-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1">עיר (לחישוב זמני היום) *</label>
-            <select id="f-city" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
+            <label class="block text-xs text-slate-400 mb-1">עיר *</label>
+            <select id="f-city" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
               <option value="Jerusalem">ירושלים</option>
               <option value="Bnei Brak">בני ברק</option>
               <option value="Tel Aviv">תל אביב - יפו</option>
@@ -147,11 +142,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1">שם הגבאי</label>
-            <input type="text" id="f-gabai-name" placeholder="ישראל ישראלי" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
+            <input type="text" id="f-gabai-name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">טלפון גבאי</label>
-            <input type="tel" id="f-gabai-phone" placeholder="050-0000000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:border-amber-400 focus:outline-none">
+            <input type="tel" id="f-gabai-phone" placeholder="050-0000000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
           </div>
         </div>
 
@@ -168,7 +163,7 @@
               <input type="text" id="f-display-code" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-mono font-bold text-center uppercase">
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">קוד לגבאי (אפליקציה)</label>
+              <label class="block text-[11px] text-slate-400 mb-1">קוד לגבאי</label>
               <input type="text" id="f-gabai-code" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-emerald-300 font-mono font-bold text-center uppercase">
             </div>
           </div>
@@ -179,7 +174,7 @@
             <label class="block text-xs text-slate-400 mb-1">סטטוס מנוי</label>
             <select id="f-status" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white">
               <option value="active">פעיל</option>
-              <option value="suspended">מושהה (חסימת מסך)</option>
+              <option value="suspended">מושהה</option>
             </select>
           </div>
           <div>
@@ -227,6 +222,13 @@
       "Elad": "אלעד", "Safed": "צפת", "Tiberias": "טבריה", "Rehovot": "רחובות"
     };
 
+    function formatPhoneIntl(phone) {
+      if (!phone) return "";
+      const digits = phone.replace(/\D/g, "");
+      if (digits.startsWith("0")) return "972" + digits.slice(1);
+      return digits;
+    }
+
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById('login-screen').classList.add('hidden');
@@ -264,14 +266,13 @@
       bannerErr.classList.add('hidden');
       if (unsubscribeClients) unsubscribeClients();
 
-      const synRef = ref(db, "synagogues");
-      unsubscribeClients = onValue(synRef, (snap) => {
+      unsubscribeClients = onValue(ref(db, "synagogues"), (snap) => {
         const val = snap.val() || {};
         allClients = Object.entries(val).map(([id, data]) => ({ id, ...data }));
         updateStats();
         renderClients();
       }, (err) => {
-        bannerErr.textContent = "שגיאת קריאה מ-Realtime Database: " + err.message;
+        bannerErr.textContent = "שגיאת קריאה: " + err.message;
         bannerErr.classList.remove('hidden');
       });
     }
@@ -304,13 +305,16 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400">אין עדיין בתי כנסת רשומים. לחץ על "+ הוסף בית כנסת חדש" להתחלה.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400">לא נמצאו בתי כנסת</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(c => {
         const online = isOnline(c.lastSeen);
         const isActive = c.status === 'active';
+        const waPhone = formatPhoneIntl(c.gabaiPhone);
+        const cleanTel = (c.gabaiPhone || '').replace(/[^\d+]/g, "");
+
         return `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="p-4">
@@ -318,8 +322,12 @@
               <div class="text-xs text-slate-400">${cityNamesHe[c.city] || c.city} • תוקף: ${c.expiryDate || 'ללא הגבלה'}</div>
             </td>
             <td class="p-4">
-              <div class="text-slate-200">${c.gabaiName || '-'}</div>
-              <div class="text-xs text-slate-400 font-mono">${c.gabaiPhone || ''}</div>
+              <div class="text-slate-200 font-medium">${c.gabaiName || '-'}</div>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-xs text-slate-400 font-mono">${c.gabaiPhone || ''}</span>
+                ${cleanTel ? `<a href="tel:${cleanTel}" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 text-[11px] font-bold">חייג</a>` : ''}
+                ${waPhone ? `<a href="https://wa.me/${waPhone}" target="_blank" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-[11px] font-bold">וואצאפ</a>` : ''}
+              </div>
             </td>
             <td class="p-4">
               <button type="button" data-copy="${c.displayCode}" class="copy-btn px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono font-bold hover:bg-amber-500/25 cursor-pointer">
@@ -402,16 +410,13 @@
 
       try {
         const editId = document.getElementById('edit-doc-id').value;
-        const displayCode = document.getElementById('f-display-code').value.trim().toUpperCase();
-        const gabaiCode = document.getElementById('f-gabai-code').value.trim().toUpperCase();
-
         const payload = {
           name: document.getElementById('f-name').value.trim(),
           city: document.getElementById('f-city').value,
           gabaiName: document.getElementById('f-gabai-name').value.trim(),
           gabaiPhone: document.getElementById('f-gabai-phone').value.trim(),
-          displayCode,
-          gabaiCode,
+          displayCode: document.getElementById('f-display-code').value.trim().toUpperCase(),
+          gabaiCode: document.getElementById('f-gabai-code').value.trim().toUpperCase(),
           status: document.getElementById('f-status').value,
           expiryDate: document.getElementById('f-expiry').value,
           updatedAt: Date.now()
@@ -423,20 +428,17 @@
             ...payload,
             createdAt: Date.now(),
             theme: "royal-blue",
-            ornamentStyle: "classic-gold",
+            showOrnaments: true,
             slideDuration: 10,
-            tickerText: "ברוכים הבאים לבית הכנסת • נא לשמור על קדושת המקום והשקט בזמן התפילה • שנזכה לגאולה שלמה במהרה בימינו",
-            dailyHalacha: "הלכה יומית: מצווה מן המובחר להקדים ולבוא לבית הכנסת כדי להימנות בין העשרה הראשונים.",
+            tickerItems: ["ברוכים הבאים לבית הכנסת • נא לשמור על קדושת המקום והשקט בזמן התפילה"],
+            dailyHalacha: "מצווה מן המובחר להקדים ולבוא לבית הכנסת.",
             prayers: [
-              { title: "שחרית (חול)", time: "06:30 / 08:00", note: "מניין א' וב'" },
-              { title: "מנחה גדולה", time: "13:15", note: "" },
-              { title: "מנחה וערבית", time: "15 דק' לפני השקיעה", note: "" },
-              { title: "ערבית בזמנה", time: "20:30", note: "" },
-              { title: "שחרית שבת", time: "08:30", note: "קידושא רבא לאחר התפילה" }
+              { title: "שחרית", time: "07:00", note: "" },
+              { title: "מנחה", time: "13:30", note: "" },
+              { title: "ערבית", time: "20:30", note: "" }
             ],
             lessons: [
-              { title: "הדף היומי", rabbi: "הרב שליט\"א", schedule: "כל יום לאחר תפילת שחרית" },
-              { title: "הלכה ומוסר", rabbi: "רב בית הכנסת", schedule: "בין מנחה לערבית" }
+              { title: "הדף היומי", rabbi: "רב בית הכנסת", schedule: "כל יום • 08:00" }
             ],
             memorials: [],
             flyers: []
@@ -458,17 +460,15 @@
     document.getElementById('clients-table-body').addEventListener('click', async (e) => {
       const copyBtn = e.target.closest('.copy-btn');
       if (copyBtn) {
-        const txt = copyBtn.dataset.copy;
-        navigator.clipboard?.writeText(txt);
-        alert("הקוד הועתק: " + txt);
+        navigator.clipboard?.writeText(copyBtn.dataset.copy);
+        alert("הקוד הועתק: " + copyBtn.dataset.copy);
         return;
       }
 
       const toggleBtn = e.target.closest('.toggle-status-btn');
       if (toggleBtn) {
-        const id = toggleBtn.dataset.toggleId;
         const next = toggleBtn.dataset.toggleStatus === 'active' ? 'suspended' : 'active';
-        await update(ref(db, "synagogues/" + id), { status: next });
+        await update(ref(db, "synagogues/" + toggleBtn.dataset.toggleId), { status: next });
         return;
       }
 
