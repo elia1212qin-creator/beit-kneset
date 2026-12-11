@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>לוח בית הכנסת הדיגיטלי</title>
+  <title>הלוח החכם — לוח בית הכנסת הדיגיטלי</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.92) 0%, rgba(24, 68, 132, 0.9) 55%, rgba(9, 27, 56, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.88) 0%, rgba(24, 68, 132, 0.84) 55%, rgba(9, 27, 56, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #2b5999 0%, #6c9cd2 62%, #76a66a 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.94) 0%, rgba(240, 224, 178, 0.95) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.88) 0%, rgba(240, 224, 178, 0.9) 100%);
       --gold-grad: linear-gradient(180deg, #fff3c4 0%, #e5b84b 52%, #b88722 100%);
       --gold-solid: #dfb348;
       --gold-dark: #1c1104;
@@ -19,9 +19,9 @@
     }
 
     body.theme-royal-blue {
-      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.92) 0%, rgba(24, 68, 132, 0.9) 55%, rgba(9, 27, 56, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.88) 0%, rgba(24, 68, 132, 0.84) 55%, rgba(9, 27, 56, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #2b5999 0%, #6c9cd2 62%, #76a66a 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.94) 0%, rgba(240, 224, 178, 0.95) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.88) 0%, rgba(240, 224, 178, 0.9) 100%);
       --gold-solid: #dfb348;
       --gold-dark: #1c1104;
       --ink-dark: #1d160c;
@@ -29,9 +29,9 @@
     }
 
     body.theme-bordeaux-gold {
-      --curtain-top: linear-gradient(180deg, rgba(58, 9, 20, 0.92) 0%, rgba(105, 19, 38, 0.9) 55%, rgba(41, 5, 13, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(58, 9, 20, 0.88) 0%, rgba(105, 19, 38, 0.84) 55%, rgba(41, 5, 13, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #5e1324 0%, #992942 65%, #470c19 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(253, 245, 224, 0.94) 0%, rgba(242, 226, 182, 0.95) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(253, 245, 224, 0.88) 0%, rgba(242, 226, 182, 0.9) 100%);
       --gold-solid: #e4ba4f;
       --gold-dark: #211004;
       --ink-dark: #241307;
@@ -39,9 +39,9 @@
     }
 
     body.theme-jerusalem-stone {
-      --curtain-top: linear-gradient(180deg, rgba(125, 89, 36, 0.92) 0%, rgba(166, 122, 55, 0.9) 55%, rgba(99, 68, 24, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(125, 89, 36, 0.88) 0%, rgba(166, 122, 55, 0.84) 55%, rgba(99, 68, 24, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #efe4cc 0%, #dfd0b0 65%, #c7b58e 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(255, 253, 247, 0.95) 0%, rgba(245, 235, 210, 0.96) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(255, 253, 247, 0.89) 0%, rgba(245, 235, 210, 0.91) 100%);
       --gold-solid: #c99638;
       --gold-dark: #1e1305;
       --ink-dark: #24190c;
@@ -49,9 +49,9 @@
     }
 
     body.theme-parchment {
-      --curtain-top: linear-gradient(180deg, rgba(110, 65, 18, 0.92) 0%, rgba(156, 94, 28, 0.9) 55%, rgba(82, 47, 10, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(110, 65, 18, 0.88) 0%, rgba(156, 94, 28, 0.84) 55%, rgba(82, 47, 10, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #e7cfa0 0%, #d4b274 68%, #bc934e 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(255, 248, 230, 0.95) 0%, rgba(240, 222, 181, 0.96) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(255, 248, 230, 0.89) 0%, rgba(240, 222, 181, 0.91) 100%);
       --gold-solid: #c28732;
       --gold-dark: #211003;
       --ink-dark: #271504;
@@ -59,9 +59,9 @@
     }
 
     body.theme-emerald-gold {
-      --curtain-top: linear-gradient(180deg, rgba(9, 51, 39, 0.92) 0%, rgba(18, 89, 68, 0.9) 55%, rgba(5, 33, 25, 0.95) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(9, 51, 39, 0.88) 0%, rgba(18, 89, 68, 0.84) 55%, rgba(5, 33, 25, 0.92) 100%);
       --stage-bg: linear-gradient(180deg, #1a664f 0%, #3d8f76 65%, #124737 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(251, 244, 223, 0.94) 0%, rgba(239, 224, 180, 0.95) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(251, 244, 223, 0.88) 0%, rgba(239, 224, 180, 0.9) 100%);
       --gold-solid: #deb54b;
       --gold-dark: #11241c;
       --ink-dark: #10261e;
@@ -69,9 +69,9 @@
     }
 
     body.theme-obsidian-marble {
-      --curtain-top: linear-gradient(180deg, rgba(22, 26, 36, 0.93) 0%, rgba(39, 46, 63, 0.91) 55%, rgba(14, 17, 23, 0.96) 100%);
+      --curtain-top: linear-gradient(180deg, rgba(22, 26, 36, 0.9) 0%, rgba(39, 46, 63, 0.86) 55%, rgba(14, 17, 23, 0.94) 100%);
       --stage-bg: linear-gradient(180deg, #252b3b 0%, #3a4257 65%, #191d28 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(250, 243, 225, 0.95) 0%, rgba(237, 224, 190, 0.96) 100%);
+      --parchment-bg: linear-gradient(180deg, rgba(250, 243, 225, 0.89) 0%, rgba(237, 224, 190, 0.91) 100%);
       --gold-solid: #ddb653;
       --gold-dark: #121620;
       --ink-dark: #161922;
@@ -92,6 +92,7 @@
       user-select: none;
     }
 
+    /* שכבת רקע על כל המסך — נשלטת ע"י הגבאי (שקיפות/נוכחות ברורה יותר) */
     #bg-photo-layer {
       position: fixed;
       inset: 0;
@@ -101,8 +102,8 @@
       background-position: center;
       background-repeat: no-repeat;
       pointer-events: none;
-      z-index: 1;
-      opacity: 0.35;
+      z-index: 2;
+      opacity: 0.7;
       transition: opacity 0.25s ease-in-out;
     }
 
@@ -117,8 +118,7 @@
     }
 
     .side-box {
-      background: rgba(10, 22, 42, 0.86);
-      backdrop-filter: blur(3px);
+      background: rgba(10, 22, 42, 0.78);
       border: 2px solid var(--gold-solid);
       border-radius: 12px;
       color: #ffffff;
@@ -126,14 +126,13 @@
     }
 
     .side-row {
-      background: rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(223, 179, 72, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(223, 179, 72, 0.28);
       border-radius: 6px;
     }
 
     .parchment-board {
       background: var(--parchment-bg);
-      backdrop-filter: blur(2px);
       color: var(--ink-dark);
       border: 4px solid var(--gold-solid);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 0 0 2px #7a520b;
@@ -154,7 +153,6 @@
       position: relative;
     }
 
-    /* שעון מרכזי רחב וגדול במסכים גדולים */
     .clock-banner {
       background: linear-gradient(180deg, #1b4988 0%, #09172e 100%);
       border: 3px solid var(--gold-solid);
@@ -207,53 +205,64 @@
       padding: 8px 12px;
     }
 
-    .scroll-col {
+    /* מיכל רשימה שגולל אינסופית כשיש עודף תוכן */
+    .marquee-box {
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .marquee-track-static {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    /* מסלול גלילה רציף וחלק ללא הפסקות */
+    .marquee-track-infinite {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      will-change: transform;
+      animation: verticalScrollLoop 18s linear infinite;
+    }
+
+    @keyframes verticalScrollLoop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
+    }
+
+    /* פס הודעות רץ תחתון יציב ותמיד נראה */
     .ticker-viewport {
       overflow: hidden;
       flex: 1;
+      min-width: 0;
+      height: 28px;
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: tickerContinuous 48s linear infinite;
-      will-change: transform;
-    }
-
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
-
-    .ticker-segment {
+    .ticker-marquee {
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
-      padding-left: 60px;
-      font-size: clamp(15px, 1.3vw, 20px);
-      font-weight: 800;
-      color: #ffe89e;
+      will-change: transform;
+      animation: horizontalTickerLoop 34s linear infinite;
     }
 
-    @keyframes tickerContinuous {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes horizontalTickerLoop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(50%, 0, 0); }
     }
 
     .brand-card {
-      background: rgba(9, 20, 38, 0.9);
+      background: rgba(9, 20, 38, 0.92);
       border: 1.5px solid var(--gold-solid);
       border-radius: 10px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -300,7 +309,6 @@
 
     <!-- כותרת עליונה -->
     <header class="top-drape" style="padding: 8px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0;">
-      <!-- ימין: יום / ערב שבת / שבת + תאריך עברי + אירועים -->
       <div style="min-width: 250px;">
         <div class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <span id="day-status-title" class="font-torah" style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 900; line-height: 1.1;">טוען...</span>
@@ -309,7 +317,6 @@
         <div id="special-events-line" style="font-size: 13px; font-weight: 800; color: #fff1b8; margin-top: 4px; padding-right: 4px;"></div>
       </div>
 
-      <!-- מרכז: שם בית הכנסת + שעון גדול ומודגש -->
       <div style="display:flex; align-items:center; justify-content:center; gap:18px; flex:1; min-width:0;">
         <div style="text-align:center; min-width:0;">
           <div style="font-size:11px; letter-spacing:0.22em; color:#ffe79c; font-weight:700; line-height:1;">בס״ד</div>
@@ -322,7 +329,6 @@
         </div>
       </div>
 
-      <!-- שמאל: שבת / שקיעה עם ניגודיות ברורה -->
       <div style="min-width: 235px; text-align:left;">
         <div id="top-right-plaque" class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <span id="top-right-label" style="font-size: 14px; font-weight: 900;">שקיעה</span>
@@ -345,7 +351,7 @@
             <h2 class="font-torah" style="font-size:19px; font-weight:900; color:#ffe79c; margin:0;">זמני היום</h2>
             <span id="city-label" style="font-size:11px; background:rgba(223,179,72,0.2); color:#ffe79c; padding:2px 8px; border-radius:999px; font-weight:700;">ירושלים</span>
           </div>
-          <div id="zmanim-list" class="scroll-col" style="font-size:13px;"></div>
+          <div id="zmanim-list" style="flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:13px;"></div>
         </div>
 
         <div style="border-top:1px solid rgba(223,179,72,0.45); padding-top:6px; margin-top:6px; flex-shrink:0;">
@@ -354,7 +360,7 @@
         </div>
       </aside>
 
-      <!-- מרכז: לוח קלף מעוטר עם ניצול שטח מלא לשקופיות -->
+      <!-- מרכז: לוח קלף מעוטר -->
       <section class="parchment-board" style="padding: 10px 14px; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden;">
         <div class="parchment-corners">
           <svg class="corner-cap" width="32" height="32" style="top:4px; right:4px;" viewBox="0 0 40 40" fill="none">
@@ -381,7 +387,6 @@
             <rect x="20" y="78" width="30" height="36" rx="3" fill="#c79932" stroke="#7a520b" stroke-width="2"/>
           </svg>
 
-          <!-- אזור שקופיות רחב ומנוצל -->
           <div id="slide-container" class="slide-fade" style="flex:1; height:100%; width:100%; min-width:0; display:flex; flex-direction:column; justify-content:center;"></div>
 
           <svg class="urn-decor" width="56" height="100" viewBox="0 0 70 120" fill="none" style="align-self:flex-end; transform:scaleX(-1);">
@@ -396,43 +401,52 @@
 
         <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(122,82,11,0.28); padding-top:6px; margin-top:6px; font-size:12px; color:#2b1a06; font-weight:800; flex-shrink:0;">
           <div id="slide-dots" style="display:flex; gap:6px; align-items:center;"></div>
-          <div id="board-subtitle">לוח בית הכנסת הדיגיטלי</div>
+          <div>לוח בית הכנסת הדיגיטלי</div>
         </div>
       </section>
 
-      <!-- שמאל: תפילות הקהילה + שיעורי תורה -->
+      <!-- שמאל: תפילות הקהילה (גלילה אינסופית כשיש הרבה) + שיעורי תורה (גלילה אינסופית כשיש הרבה) -->
       <aside class="side-box" style="padding: 10px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-height:0;">
         <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
-          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45);">תפילות הקהילה</h2>
-          <div id="side-prayers-list" class="scroll-col" style="font-size:13px;"></div>
+          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45); flex-shrink:0;">תפילות הקהילה</h2>
+          <div id="side-prayers-box" class="marquee-box" style="font-size:13px;">
+            <div id="side-prayers-list" class="marquee-track-static"></div>
+          </div>
         </div>
 
         <div style="flex:1; min-height:0; display:flex; flex-direction:column; border-top:1px solid rgba(223,179,72,0.45); padding-top:6px;">
-          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45);">שיעורי תורה</h2>
-          <div id="side-lessons-list" class="scroll-col" style="font-size:12px;"></div>
+          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45); flex-shrink:0;">שיעורי תורה</h2>
+          <div id="side-lessons-box" class="marquee-box" style="font-size:12px;">
+            <div id="side-lessons-list" class="marquee-track-static"></div>
+          </div>
         </div>
       </aside>
 
     </main>
 
-    <!-- פס הודעות רץ חלק + מסגרת מיתוג ופרטי הזמנה בצד -->
+    <!-- פס הודעות רץ + כרטיס "הלוח החכם" וואצאפ (לחצן נסתר לחיצה כפולה לשינוי קוד/התנתקות) -->
     <footer class="top-drape" style="border-top:2px solid var(--gold-solid); border-bottom:none; padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:14px; overflow:hidden; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; overflow:hidden;">
         <span class="gold-plaque" style="font-size:13px; font-weight:900; padding:3px 11px; flex-shrink:0;">הודעות</span>
         <div class="ticker-viewport">
-          <div id="ticker-track" class="ticker-track">
-            <span id="ticker-seg-1" class="ticker-segment">ברוכים הבאים לבית הכנסת</span>
-            <span id="ticker-seg-2" class="ticker-segment">ברוכים הבאים לבית הכנסת</span>
+          <div id="ticker-marquee" class="ticker-marquee">
+            <span id="ticker-text-a" style="font-size:clamp(15px,1.25vw,19px); font-weight:800; color:#ffe89e; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
+            <span id="ticker-text-b" style="font-size:clamp(15px,1.25vw,19px); font-weight:800; color:#ffe89e; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
           </div>
         </div>
       </div>
 
-      <!-- מסגרת מיתוג לחברה + לחצן נסתר (לחיצה כפולה לשינוי קוד/התנתקות) -->
+      <!-- מסגרת "הלוח החכם" + טלפון + אייקון וואצאפ (לחיצה כפולה לשינוי קוד/התנתקות) -->
       <div id="reset-tv-btn" title="לחיצה כפולה לשינוי קוד מסך או התנתקות" class="brand-card shrink-0" style="cursor:pointer;">
         <div style="text-align:right; line-height:1.2;">
-          <div id="brand-company-name" style="font-size:13px; font-weight:900; color:#ffe79c;">FIXPHONE — לוחות דיגיטליים</div>
-          <div id="brand-company-phone" style="font-size:11px; font-weight:700; color:#e2e8f0; direction:ltr; text-align:right;">054-815-4699</div>
+          <div style="font-size:13px; font-weight:900; color:#ffe79c;">הלוח החכם</div>
+          <div id="brand-whatsapp-number" style="font-size:12px; font-weight:800; color:#f8fafc; direction:ltr; text-align:right;">054-815-4699</div>
         </div>
+        <span style="width:26px; height:26px; border-radius:999px; background:#25D366; color:#ffffff; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 2px 8px rgba(37,211,102,0.4);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.01-2.43c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+        </span>
       </div>
     </footer>
 
@@ -442,12 +456,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // פרטי המיתוג של החברה להצגה במסגרת בצד
-    const BRAND_NAME = "FIXPHONE — לוחות דיגיטליים";
-    const BRAND_PHONE = "054-815-4699";
-
-    document.getElementById('brand-company-name').textContent = BRAND_NAME;
-    document.getElementById('brand-company-phone').textContent = BRAND_PHONE;
+    // מספר הטלפון לוואצאפ בלבד ("הלוח החכם")
+    const WHATSAPP_PHONE = "054-815-4699";
+    document.getElementById('brand-whatsapp-number').textContent = WHATSAPP_PHONE;
 
     const firebaseConfig = {
       apiKey: "AIzaSyATsCdD_7cuKu44Gr99_d0gdjKUcu91udw",
@@ -609,10 +620,10 @@
       }
     });
 
-    function setTickerItems(items) {
-      const joined = items.join("   ✦   ") + "   ✦   ";
-      document.getElementById('ticker-seg-1').textContent = joined;
-      document.getElementById('ticker-seg-2').textContent = joined;
+    function updateTickerDisplay(items) {
+      const text = items.join("   ✦   ") + "   ✦   ";
+      document.getElementById('ticker-text-a').textContent = text;
+      document.getElementById('ticker-text-b').textContent = text;
     }
 
     function applyBoardState() {
@@ -628,10 +639,11 @@
 
       document.body.className = `theme-${currentData.theme || 'royal-blue'}`;
 
+      // נוכחות רקע בולטת יותר (אם הגבאי שם 60% ומעלה, הרקע נראה היטב; אם שם נמוך, שקוף יותר)
       const bgLayer = document.getElementById('bg-photo-layer');
       const bgEnabled = currentData.bgEnabled !== undefined ? currentData.bgEnabled : true;
-      const rawOpacity = currentData.bgOpacity !== undefined ? Number(currentData.bgOpacity) : 35;
-      const clampedOpacity = Math.max(0, Math.min(90, rawOpacity)) / 100;
+      const rawOpacity = currentData.bgOpacity !== undefined ? Number(currentData.bgOpacity) : 70;
+      const clampedOpacity = Math.max(0, Math.min(95, rawOpacity)) / 100;
 
       if (bgEnabled) {
         bgLayer.style.display = 'block';
@@ -654,7 +666,7 @@
       const tickerArr = Array.isArray(currentData.tickerItems) && currentData.tickerItems.length > 0
         ? currentData.tickerItems
         : (currentData.tickerText ? [currentData.tickerText] : ["ברוכים הבאים לבית הכנסת"]);
-      setTickerItems(tickerArr);
+      updateTickerDisplay(tickerArr);
 
       renderSideLists();
 
@@ -666,9 +678,27 @@
       buildSlides();
     }
 
+    function setupInfiniteSideList(boxId, listId, rowsHtml, itemCount) {
+      const box = document.getElementById(boxId);
+      const list = document.getElementById(listId);
+      if (!box || !list) return;
+
+      if (itemCount <= 3) {
+        list.className = "marquee-track-static";
+        list.style.animationDuration = "";
+        list.innerHTML = rowsHtml;
+        return;
+      }
+
+      // שכפול כפול לגלילה רציפה וחוזרת על עצמה כשיש הרבה תוכן
+      list.className = "marquee-track-infinite";
+      list.style.animationDuration = `${Math.max(12, itemCount * 3)}s`;
+      list.innerHTML = rowsHtml + rowsHtml;
+    }
+
     function renderSideLists() {
       const prayers = currentData.prayers || [];
-      document.getElementById('side-prayers-list').innerHTML = prayers.length
+      const prayersHtml = prayers.length
         ? prayers.map(p => `
             <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:4px 7px;">
               <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.title}</span>
@@ -676,9 +706,10 @@
             </div>
           `).join('')
         : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו תפילות</div>`;
+      setupInfiniteSideList('side-prayers-box', 'side-prayers-list', prayersHtml, prayers.length);
 
       const lessons = currentData.lessons || [];
-      document.getElementById('side-lessons-list').innerHTML = lessons.length
+      const lessonsHtml = lessons.length
         ? lessons.map(l => `
             <div class="side-row" style="padding:4px 7px;">
               <div style="font-weight:700; color:#ffe79c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${l.title}</div>
@@ -689,6 +720,7 @@
             </div>
           `).join('')
         : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו שיעורים</div>`;
+      setupInfiniteSideList('side-lessons-box', 'side-lessons-list', lessonsHtml, lessons.length);
     }
 
     async function fetchZmanimAndEvents(city) {
@@ -721,7 +753,6 @@
         const tzeitStr = fmt(t.tzeit7083deg);
         document.getElementById('header-tzeit-val').textContent = tzeitStr;
 
-        // חיפוש כניסת ויציאת שבת מתוך Hebcal
         const candleItem = (hebRes.items || []).find(x => x.category === 'candles');
         const havdalahItem = (hebRes.items || []).find(x => x.category === 'havdalah');
         const candlesTime = candleItem ? fmtFromHebcalStr(candleItem.date) : '--:--';
@@ -735,7 +766,7 @@
           rightLabelEl.textContent = "כניסה / יציאת שבת";
           rightValEl.style.fontSize = "clamp(15px, 1.35vw, 19px)";
           rightValEl.textContent = `${candlesTime} • ${havdalahTime}`;
-          rightSubEl.innerHTML = `<span style="font-size:11px; opacity:0.9;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong></span>`;
+          rightSubEl.innerHTML = `<span style="font-size:11px; opacity:0.92;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong></span>`;
         } else {
           rightLabelEl.textContent = "שקיעה";
           rightValEl.style.fontSize = "clamp(18px, 1.6vw, 24px)";
@@ -787,7 +818,6 @@
     function buildSlides() {
       slides = [];
 
-      // שקופיות מודעות ותמונות מנוצלות על כל רוחב וגובה חלונית התצוגה
       if (currentData.flyers && currentData.flyers.length > 0) {
         currentData.flyers.forEach(f => {
           slides.push({
