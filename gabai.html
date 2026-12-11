@@ -2,228 +2,341 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ניהול לוח בית הכנסת | אפליקציית גבאי</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אפליקציית הגבאי — ניהול לוח בית הכנסת</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Heebo', sans-serif; transition: background-color 0.2s, color 0.2s; }
-    body.ui-light { background-color: #f1f5f9; color: #0f172a; }
-    body.ui-dark { background-color: #090e1a; color: #f8fafc; }
-    body.ui-dark .card-box { background-color: #111827; border-color: #1f2937; color: #f8fafc; }
-    body.ui-dark .input-box { background-color: #030712; border-color: #374151; color: #f9fafb; }
-    body.ui-light .card-box { background-color: #ffffff; border-color: #e2e8f0; color: #0f172a; }
-    body.ui-light .input-box { background-color: #ffffff; border-color: #cbd5e1; color: #0f172a; }
-    .tab-active { background-color: #f59e0b !important; color: #0f172a !important; font-weight: 800; }
+    body.light-mode {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    body.light-mode .card-surface {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+      color: #0f172a;
+    }
+    body.light-mode .input-surface {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body.light-mode .muted-text {
+      color: #64748b;
+    }
+
+    body:not(.light-mode) {
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    body:not(.light-mode) .card-surface {
+      background-color: rgba(15, 23, 42, 0.88);
+      border-color: rgba(51, 65, 85, 0.7);
+      color: #f8fafc;
+    }
+    body:not(.light-mode) .input-surface {
+      background-color: #020617;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    body:not(.light-mode) .muted-text {
+      color: #94a3b8;
+    }
+
+    .font-torah { font-family: 'David Libre', serif; }
   </style>
 </head>
-<body class="ui-light min-h-screen pb-20">
+<body class="min-h-screen">
 
-  <!-- כניסה עם קוד גבאי -->
-  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-5 bg-slate-950 text-white">
-    <div class="max-w-sm w-full bg-slate-900 border border-slate-800 rounded-3xl p-7 shadow-2xl text-center">
-      <h1 class="text-2xl font-extrabold text-amber-400">ניהול לוח בית הכנסת</h1>
-      <p class="text-slate-400 text-sm mt-1 mb-6">הזן את קוד הגבאי שקיבלת כדי לנהל את הלוח</p>
+  <!-- מסך כניסה לגבאי -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-5">
+    <div class="max-w-md w-full card-surface border rounded-3xl p-7 shadow-2xl space-y-5">
+      <div class="text-center">
+        <div class="text-xs tracking-widest uppercase text-amber-400 font-bold mb-1">לוח בית הכנסת הדיגיטלי</div>
+        <h1 class="text-3xl font-torah font-black">כניסת גבאי</h1>
+        <p class="muted-text text-sm mt-1">הזן את קוד הגבאי של בית הכנסת לניהול התוכן והעיצוב</p>
+      </div>
+
       <form id="gabai-login-form" class="space-y-4">
-        <input type="text" id="gabai-code-input" required placeholder="למשל: GB-9X2K1" class="w-full py-3.5 px-4 rounded-2xl bg-slate-950 border border-slate-700 text-center font-mono text-xl font-bold tracking-widest text-amber-400 uppercase focus:border-amber-400 focus:outline-none">
-        <div id="auth-err" class="text-rose-400 text-sm hidden bg-rose-950/60 border border-rose-500/40 p-2.5 rounded-xl"></div>
-        <button type="submit" id="gabai-login-btn" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-lg shadow-lg transition cursor-pointer">
-          כניסה לניהול
+        <div>
+          <label class="block text-sm font-bold mb-1.5">קוד גבאי</label>
+          <input type="text" id="gabai-code-input" required placeholder="למשל: GB-1234"
+            class="w-full py-3.5 px-4 rounded-2xl input-surface border text-center font-mono text-xl font-bold uppercase tracking-widest focus:border-amber-400 focus:outline-none">
+        </div>
+        <div id="login-err" class="hidden text-sm text-rose-400 bg-rose-950/60 border border-rose-500/40 rounded-xl p-3"></div>
+        <button type="submit" id="gabai-login-btn"
+          class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-lg transition cursor-pointer">
+          כניסה לניהול הלוח
         </button>
       </form>
     </div>
   </div>
 
-  <!-- אפליקציית הגבאי -->
-  <div id="gabai-app" class="hidden max-w-2xl mx-auto">
-    <header class="bg-slate-900 text-white p-4 rounded-b-3xl shadow-lg sticky top-0 z-30 border-b border-slate-800">
-      <div class="flex items-center justify-between gap-2">
+  <!-- מסך ניהול ראשי -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+
+    <!-- כותרת עליונה -->
+    <header class="card-surface border-b sticky top-0 z-20 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <span class="text-[11px] text-amber-400 font-bold block">ממשק ניהול גבאי</span>
-          <h1 id="syn-title" class="text-lg md:text-xl font-extrabold truncate">בית הכנסת</h1>
+          <div class="flex items-center gap-2">
+            <h1 id="hdr-syn-name" class="font-torah text-xl sm:text-2xl font-black text-amber-400 truncate">בית הכנסת</h1>
+            <span id="hdr-status-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">פעיל</span>
+          </div>
+          <div class="text-xs muted-text mt-0.5">
+            קוד מסך: <strong id="hdr-tv-code" class="font-mono text-amber-300">--</strong>
+            <span class="mx-1.5">•</span>
+            <span id="hdr-live-indicator">מסונכרן בזמן אמת</span>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span id="save-badge" class="hidden text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ נשמר</span>
-          <button type="button" id="btn-toggle-ui-mode" title="החלף תצוגה כהה/בהירה" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold cursor-pointer">
-            🌓 כהה/בהיר
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="toggle-theme-mode-btn" title="החלף מצב כהה/בהיר"
+            class="px-3 py-2 rounded-xl input-surface border text-xs font-bold cursor-pointer">
+            ☀️ / 🌙
           </button>
-          <button type="button" id="btn-gabai-logout" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs cursor-pointer">
+          <button type="button" id="logout-gabai-btn"
+            class="px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">
             יציאה
           </button>
         </div>
       </div>
 
-      <!-- 6 כרטיסיות מסודרות -->
-      <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mt-3 text-xs">
-        <button type="button" data-tab="prayers" id="tab-prayers" class="tab-btn tab-active py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">תפילות</button>
-        <button type="button" data-tab="lessons" id="tab-lessons" class="tab-btn py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">שיעורים</button>
-        <button type="button" data-tab="flyers" id="tab-flyers" class="tab-btn py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">מודעות</button>
-        <button type="button" data-tab="memorials" id="tab-memorials" class="tab-btn py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">אזכרות</button>
-        <button type="button" data-tab="design" id="tab-design" class="tab-btn py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">עיצוב והודעות</button>
-        <button type="button" data-tab="account" id="tab-account" class="tab-btn py-2 px-1.5 rounded-xl bg-slate-800 text-slate-300 text-center cursor-pointer">חשבון</button>
-      </div>
+      <!-- סרגל כרטיסיות -->
+      <nav class="max-w-5xl mx-auto flex gap-1.5 overflow-x-auto pt-3 pb-1 text-sm font-bold">
+        <button data-tab="prayers" class="tab-btn px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 shrink-0 cursor-pointer">תפילות</button>
+        <button data-tab="lessons" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">שיעורים</button>
+        <button data-tab="flyers" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">מודעות</button>
+        <button data-tab="memorials" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">אזכרות</button>
+        <button data-tab="design" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">עיצוב ורקע</button>
+        <button data-tab="ticker" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">הודעות רצות</button>
+        <button data-tab="account" class="tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer">מנוי וחשבון</button>
+      </nav>
     </header>
 
-    <main class="p-4 space-y-4">
+    <!-- תוכן כרטיסיות -->
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 space-y-5">
 
-      <!-- 1. תפילות עם בורר שעה -->
-      <section id="sec-prayers" class="tab-sec space-y-3">
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3">
-          <h2 class="font-bold text-base">הוספת תפילה / מניין</h2>
-          <input type="text" id="p-title" placeholder="שם התפילה (למשל: שחרית / מנחה)" class="input-box w-full px-3.5 py-2.5 rounded-xl border text-sm">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs opacity-75 mb-1">בחירת שעה</label>
-              <input type="time" id="p-time-picker" class="input-box w-full px-3 py-2 rounded-xl border text-sm font-mono">
-            </div>
-            <div>
-              <label class="block text-xs opacity-75 mb-1">הערה קצרה</label>
-              <input type="text" id="p-note" placeholder="למשל: מניין א'" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
-            </div>
-          </div>
-          <button type="button" id="btn-add-prayer" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-            + הוסף תפילה ללוח
-          </button>
+      <!-- 1. תפילות -->
+      <section id="tab-prayers" class="tab-panel space-y-4">
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">הוספת זמן תפילה</h2>
+          <form id="add-prayer-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="prayer-title" required placeholder="שם התפילה (למשל: שחרית א')"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <input type="text" id="prayer-time" required placeholder="שעה (למשל: 07:00)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm font-mono">
+            <input type="text" id="prayer-note" placeholder="הערה אופציונלית (למשל: חול / שבת)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <button type="submit" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 text-sm cursor-pointer">
+              + הוסף תפילה
+            </button>
+          </form>
         </div>
         <div id="prayers-list" class="space-y-2"></div>
       </section>
 
-      <!-- 2. שיעורי תורה עם בורר שעה -->
-      <section id="sec-lessons" class="tab-sec hidden space-y-3">
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3">
-          <h2 class="font-bold text-base">הוספת שיעור תורה</h2>
-          <input type="text" id="l-title" placeholder="נושא השיעור (למשל: דף יומי / הלכה)" class="input-box w-full px-3.5 py-2.5 rounded-xl border text-sm">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs opacity-75 mb-1">שם המגיד שיעור</label>
-              <input type="text" id="l-rabbi" placeholder="הרב..." class="input-box w-full px-3 py-2 rounded-xl border text-sm">
-            </div>
-            <div>
-              <label class="block text-xs opacity-75 mb-1">שעת השיעור</label>
-              <input type="time" id="l-time-picker" class="input-box w-full px-3 py-2 rounded-xl border text-sm font-mono">
-            </div>
-          </div>
-          <input type="text" id="l-day-note" placeholder="ימים / פרטים נוספים (למשל: א׳–ה׳)" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
-          <button type="button" id="btn-add-lesson" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-            + הוסף שיעור ללוח
-          </button>
+      <!-- 2. שיעורים -->
+      <section id="tab-lessons" class="tab-panel hidden space-y-4">
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">הוספת שיעור תורה</h2>
+          <form id="add-lesson-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="lesson-title" required placeholder="נושא השיעור (למשל: דף יומי)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <input type="text" id="lesson-rabbi" placeholder="מוסר השיעור / רב"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <input type="text" id="lesson-schedule" required placeholder="זמן / ימים (למשל: 20:30 א׳-ה׳)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <button type="submit" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 text-sm cursor-pointer">
+              + הוסף שיעור
+            </button>
+          </form>
         </div>
         <div id="lessons-list" class="space-y-2"></div>
       </section>
 
-      <!-- 3. מודעות ותמונות -->
-      <section id="sec-flyers" class="tab-sec hidden space-y-3">
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3">
-          <h2 class="font-bold text-base">העלאת מודעה / פלייר</h2>
-          <input type="text" id="fl-title" placeholder="כותרת המודעה (אופציונלי)" class="input-box w-full px-3.5 py-2.5 rounded-xl border text-sm">
-          <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-amber-500/50 rounded-2xl cursor-pointer hover:bg-amber-500/5 transition">
-            <span class="text-sm font-bold text-amber-500">לחץ לבחירת תמונה מהגלריה</span>
-            <input type="file" id="fl-file" accept="image/*" class="hidden">
-          </label>
-          <div id="upload-status" class="text-xs text-amber-500 font-bold hidden">מעבד ודוחס תמונה...</div>
+      <!-- 3. מודעות -->
+      <section id="tab-flyers" class="tab-panel hidden space-y-4">
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">העלאת מודעה / תמונה לקרוסלה</h2>
+          <form id="add-flyer-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+            <input type="text" id="flyer-title" placeholder="כותרת למודעה (אופציונלי)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <label class="input-surface border rounded-xl px-3.5 py-2.5 text-sm font-bold text-center cursor-pointer hover:border-amber-400">
+              <span id="flyer-file-label">בחר תמונה מהמכשיר</span>
+              <input type="file" id="flyer-file" accept="image/*" required class="hidden">
+            </label>
+            <button type="submit" id="add-flyer-btn" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 text-sm cursor-pointer">
+              + העלה מודעה
+            </button>
+          </form>
         </div>
-        <div id="flyers-list" class="grid grid-cols-2 gap-3"></div>
+        <div id="flyers-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
       </section>
 
-      <!-- 4. אזכרות עם בחירת יום פטירה / שבוע פטירה ובחירת תאריך -->
-      <section id="sec-memorials" class="tab-sec hidden space-y-3">
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3">
-          <h2 class="font-bold text-base">הוספת אזכרה / לעילוי נשמת</h2>
-          <input type="text" id="m-name" placeholder="שם הנפטר/ת (למשל: משה בן אברהם ע״ה)" class="input-box w-full px-3.5 py-2.5 rounded-xl border text-sm">
-          <div class="grid grid-cols-2 gap-2.5">
+      <!-- 4. אזכרות -->
+      <section id="tab-memorials" class="tab-panel hidden space-y-4">
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">הוספת אזכרה / לעילוי נשמת</h2>
+          <form id="add-memorial-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input type="text" id="memorial-name" required placeholder="שם הנפטר/ת (למשל: פלוני בן אלמוני)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <select id="memorial-kind" class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="יום פטירה">יום פטירה</option>
+              <option value="שבוע פטירה">שבוע פטירה</option>
+              <option value="לעילוי נשמת">לעילוי נשמת</option>
+            </select>
+            <input type="text" id="memorial-date" placeholder="תאריך (למשל: כ״ח כסלו)"
+              class="input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <button type="submit" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 text-sm cursor-pointer">
+              + הוסף אזכרה
+            </button>
+          </form>
+        </div>
+        <div id="memorials-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- 5. עיצוב ורקע -->
+      <section id="tab-design" class="tab-panel hidden space-y-4">
+        <!-- רקע תמונה על כל המסך + סליידר שקיפות + בחירה מהמכשיר -->
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-3">
             <div>
-              <label class="block text-xs opacity-75 mb-1">סוג ציון</label>
-              <select id="m-kind" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
-                <option value="יום פטירה">יום פטירה</option>
-                <option value="שבוע פטירה">שבוע פטירה</option>
+              <h2 class="text-lg font-extrabold text-amber-400">תמונת רקע חצי-שקופה על כל המסך</h2>
+              <p class="text-xs muted-text">ברירת מחדל: אבני הכותל המערבי — או בחירת תמונה מהמכשיר ושליטה בשקיפות</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="gabai-bg-enabled" class="w-5 h-5 accent-amber-500">
+              <span class="text-sm font-bold">הפעל רקע</span>
+            </label>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-sm mb-1.5">
+              <span class="font-bold">רמת שקיפות רקע</span>
+              <span id="gabai-bg-opacity-label" class="font-mono font-bold text-amber-400">35%</span>
+            </div>
+            <input type="range" id="gabai-bg-opacity" min="0" max="85" step="5" value="35"
+              class="w-full accent-amber-500 cursor-pointer">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer transition">
+              בחר רקע מהמכשיר
+              <input type="file" id="gabai-bg-file" accept="image/*" class="hidden">
+            </label>
+            <button type="button" id="gabai-bg-reset"
+              class="px-3.5 py-2.5 rounded-xl input-surface border text-xs font-bold cursor-pointer">
+              חזור לרקע הכותל המובנה
+            </button>
+            <span id="gabai-bg-status" class="text-xs font-bold text-emerald-400"></span>
+          </div>
+        </div>
+
+        <!-- ערכת נושא, עיטורים, משך שקופית והלכה יומית -->
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-lg font-extrabold text-amber-400">סגנון הלוח והלכה יומית</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1">ערכת נושא</label>
+              <select id="design-theme" class="w-full input-surface border rounded-xl px-3 py-2.5 text-sm">
+                <option value="royal-blue">כחול מלכותי וקלף</option>
+                <option value="bordeaux-gold">פרוכת בורדו וקלף זהב</option>
+                <option value="jerusalem-stone">אבן ירושלמית וזית</option>
+                <option value="parchment">מגילת קלף עתיק</option>
+                <option value="emerald-gold">היכל ירוק עד וזהב</option>
+                <option value="obsidian-marble">שיש כהה וזהב</option>
               </select>
             </div>
+
             <div>
-              <label class="block text-xs opacity-75 mb-1">בחירת תאריך</label>
-              <input type="date" id="m-date-picker" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
+              <label class="block text-xs font-bold mb-1">עיר לזמני היום</label>
+              <select id="design-city" class="w-full input-surface border rounded-xl px-3 py-2.5 text-sm">
+                <option value="Jerusalem">ירושלים</option>
+                <option value="Bnei Brak">בני ברק</option>
+                <option value="Tel Aviv">תל אביב</option>
+                <option value="Haifa">חיפה</option>
+                <option value="Ashdod">אשדוד</option>
+                <option value="Beer Sheva">באר שבע</option>
+                <option value="Netanya">נתניה</option>
+                <option value="Petah Tikva">פתח תקווה</option>
+                <option value="Rishon LeZion">ראשון לציון</option>
+                <option value="Modiin Illit">מודיעין עילית</option>
+                <option value="Beitar Illit">ביתר עילית</option>
+                <option value="Elad">אלעד</option>
+                <option value="Safed">צפת</option>
+                <option value="Tiberias">טבריה</option>
+                <option value="Rehovot">רחובות</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1">משך כל שקופית (שניות)</label>
+              <input type="number" id="design-slide-duration" min="4" max="60" value="10"
+                class="w-full input-surface border rounded-xl px-3 py-2.5 text-sm font-mono">
             </div>
           </div>
-          <input type="text" id="m-hebrew-custom" placeholder="תאריך עברי לתצוגה (אופציונלי, למשל: י״ד בכסלו)" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
-          <button type="button" id="btn-add-memorial" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-            + הוסף אזכרה
-          </button>
-        </div>
-        <div id="memorials-list" class="space-y-2"></div>
-      </section>
 
-      <!-- 5. עיצוב והודעות רצות (הוספה ומחיקה נוחה) -->
-      <section id="sec-design" class="tab-sec hidden space-y-4">
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3.5">
-          <h2 class="font-bold text-base">עיצוב המסך בבית הכנסת</h2>
-
-          <div>
-            <label class="block text-xs font-bold opacity-80 mb-1">ערכת צבעים</label>
-            <select id="d-theme" class="input-box w-full px-3 py-2.5 rounded-xl border text-sm">
-              <option value="royal-blue">היכל כחול וזהב</option>
-              <option value="bordeaux-gold">פרוכת בורדו וזהב</option>
-              <option value="jerusalem-stone">אבן ירושלמית וזית</option>
-              <option value="parchment">מגילת קלף וחום</option>
-              <option value="emerald-gold">ירוק עד היכל וזהב</option>
-              <option value="obsidian-marble">שיש כהה ויוקרה</option>
-            </select>
-          </div>
-
-          <div class="flex items-center justify-between py-1">
-            <span class="text-sm font-bold">עיטורי פינות וכותרת</span>
-            <input type="checkbox" id="d-ornaments" checked class="w-5 h-5 accent-amber-500 cursor-pointer">
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="design-ornaments" class="w-5 h-5 accent-amber-500">
+              <span class="text-sm font-bold">הצג עיטורי קלף וקישוטים</span>
+            </label>
           </div>
 
           <div>
-            <label class="block text-xs font-bold opacity-80 mb-1">זמן הצגת שקופית (שניות)</label>
-            <input type="number" id="d-duration" min="5" max="60" value="10" class="input-box w-full px-3 py-2 rounded-xl border text-sm">
+            <label class="block text-xs font-bold mb-1">הלכה יומית</label>
+            <textarea id="design-halacha" rows="2" placeholder="הזן הלכה יומית להצגה בלוח..."
+              class="w-full input-surface border rounded-xl px-3.5 py-2 text-sm"></textarea>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold opacity-80 mb-1">הלכה / דבר תורה קבוע בצד</label>
-            <textarea id="d-halacha" rows="2" class="input-box w-full px-3 py-2 rounded-xl border text-sm"></textarea>
-          </div>
-
-          <button type="button" id="btn-save-design" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-            שמור הגדרות עיצוב
-          </button>
-        </div>
-
-        <!-- ניהול הודעות פס רץ שורה-שורה -->
-        <div class="card-box rounded-2xl p-4 border shadow-sm space-y-3">
-          <h2 class="font-bold text-base">הודעות בפס הרץ התחתון</h2>
-          <div class="flex gap-2">
-            <input type="text" id="ticker-new-item" placeholder="כתוב הודעה להוספה לפס הרץ..." class="input-box flex-1 px-3.5 py-2.5 rounded-xl border text-sm">
-            <button type="button" id="btn-add-ticker" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
-              + הוסף
+          <div class="flex items-center gap-3">
+            <button type="button" id="save-design-btn"
+              class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+              שמור הגדרות עיצוב
             </button>
+            <span id="design-save-status" class="text-xs font-bold text-emerald-400"></span>
           </div>
-          <div id="ticker-items-list" class="space-y-2"></div>
         </div>
       </section>
 
-      <!-- 6. כרטיסיית חשבון ופרטי מנוי -->
-      <section id="sec-account" class="tab-sec hidden space-y-3">
-        <div class="card-box rounded-2xl p-5 border shadow-sm space-y-3">
-          <h2 class="font-bold text-lg text-amber-500 border-b border-slate-500/20 pb-2">פרטי חשבון ומנוי</h2>
-          <div class="flex justify-between py-1.5 border-b border-slate-500/15 text-sm">
-            <span class="opacity-75">שם בית הכנסת:</span>
-            <strong id="acc-syn-name">-</strong>
-          </div>
-          <div class="flex justify-between py-1.5 border-b border-slate-500/15 text-sm">
-            <span class="opacity-75">שם הגבאי:</span>
-            <strong id="acc-gabai-name">-</strong>
-          </div>
-          <div class="flex justify-between py-1.5 border-b border-slate-500/15 text-sm">
-            <span class="opacity-75">קוד גבאי:</span>
-            <strong id="acc-gabai-code" class="font-mono">-</strong>
-          </div>
-          <div class="flex justify-between py-1.5 border-b border-slate-500/15 text-sm">
-            <span class="opacity-75">תוקף המנוי:</span>
-            <strong id="acc-expiry">-</strong>
-          </div>
-          <div class="flex justify-between py-1.5 text-sm">
-            <span class="opacity-75">זמן שנותר למנוי:</span>
-            <strong id="acc-remaining" class="text-emerald-500">-</strong>
+      <!-- 6. הודעות רצות -->
+      <section id="tab-ticker" class="tab-panel hidden space-y-4">
+        <div class="card-surface border rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">הוספת הודעה לפס הרץ</h2>
+          <form id="add-ticker-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="ticker-input" required placeholder="כתוב הודעה לקהילה (למשל: קידושא רבא בשבת לאחר מוסף)"
+              class="flex-1 input-surface border rounded-xl px-3.5 py-2.5 text-sm">
+            <button type="submit" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-5 text-sm cursor-pointer">
+              + הוסף הודעה
+            </button>
+          </form>
+        </div>
+        <div id="ticker-list" class="space-y-2"></div>
+      </section>
+
+      <!-- 7. מנוי וחשבון -->
+      <section id="tab-account" class="tab-panel hidden">
+        <div class="card-surface border rounded-2xl p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-amber-400">פרטי בית הכנסת והמנוי</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="input-surface border rounded-xl p-3">
+              <div class="text-xs muted-text">שם בית הכנסת</div>
+              <div id="acc-syn-name" class="font-bold text-base mt-0.5">--</div>
+            </div>
+            <div class="input-surface border rounded-xl p-3">
+              <div class="text-xs muted-text">קוד תצוגה (TV Code)</div>
+              <div id="acc-tv-code" class="font-mono font-bold text-base text-amber-400 mt-0.5">--</div>
+            </div>
+            <div class="input-surface border rounded-xl p-3">
+              <div class="text-xs muted-text">סטטוס מנוי</div>
+              <div id="acc-status" class="font-bold text-base mt-0.5">--</div>
+            </div>
+            <div class="input-surface border rounded-xl p-3">
+              <div class="text-xs muted-text">חיבור מסך אחרון</div>
+              <div id="acc-last-seen" class="font-bold text-base mt-0.5">--</div>
+            </div>
           </div>
         </div>
       </section>
@@ -248,39 +361,65 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app, firebaseConfig.databaseURL);
 
-    let currentDocId = null;
-    let synData = {};
+    let synDocId = null;
+    let currentData = {};
+    let pendingFlyerBase64 = null;
 
-    // מצב כהה/בהיר של ממשק הגבאי
-    const savedUiMode = localStorage.getItem('gabai_ui_mode') || 'light';
-    document.body.classList.remove('ui-light', 'ui-dark');
-    document.body.classList.add('ui-' + savedUiMode);
+    // מצב כהה/בהיר לגבאי
+    const savedUiMode = localStorage.getItem('gabai_ui_mode') || 'dark';
+    applyUiMode(savedUiMode);
 
-    document.getElementById('btn-toggle-ui-mode').addEventListener('click', () => {
-      const isDark = document.body.classList.contains('ui-dark');
-      document.body.classList.toggle('ui-dark', !isDark);
-      document.body.classList.toggle('ui-light', isDark);
-      localStorage.setItem('gabai_ui_mode', !isDark ? 'dark' : 'light');
+    function applyUiMode(mode) {
+      if (mode === 'light') {
+        document.body.classList.add('light-mode');
+      } else {
+        document.body.classList.remove('light-mode');
+      }
+      localStorage.setItem('gabai_ui_mode', mode);
+    }
+
+    document.getElementById('toggle-theme-mode-btn').addEventListener('click', () => {
+      const isLight = document.body.classList.contains('light-mode');
+      applyUiMode(isLight ? 'dark' : 'light');
     });
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialCode = urlParams.get('code') || localStorage.getItem('gabai_code');
-    if (initialCode) {
-      document.getElementById('gabai-code-input').value = initialCode;
-      loginWithCode(initialCode);
+    // כרטיסיות
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = "tab-btn px-3.5 py-2 rounded-xl input-surface border shrink-0 cursor-pointer";
+        });
+        btn.className = "tab-btn px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 shrink-0 cursor-pointer";
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+      });
+    });
+
+    // כניסה אוטומטית עם קוד שמור
+    const savedGabaiCode = localStorage.getItem('syn_gabai_code');
+    if (savedGabaiCode) {
+      document.getElementById('gabai-code-input').value = savedGabaiCode;
+      loginGabai(savedGabaiCode);
     }
 
     document.getElementById('gabai-login-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      loginWithCode(document.getElementById('gabai-code-input').value.trim().toUpperCase());
+      loginGabai(document.getElementById('gabai-code-input').value.trim().toUpperCase());
     });
 
-    async function loginWithCode(code) {
-      const errEl = document.getElementById('auth-err');
+    document.getElementById('logout-gabai-btn').addEventListener('click', () => {
+      localStorage.removeItem('syn_gabai_code');
+      location.reload();
+    });
+
+    async function loginGabai(code) {
+      const errEl = document.getElementById('login-err');
       const btn = document.getElementById('gabai-login-btn');
       errEl.classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = "בודק קוד...";
+      btn.textContent = "מתחבר...";
 
       try {
         const snap = await get(ref(db, "synagogues"));
@@ -288,247 +427,351 @@
         const found = Object.entries(all).find(([_, d]) => (d.gabaiCode || '').toUpperCase() === code);
 
         if (!found) {
-          errEl.textContent = "קוד גבאי שגוי.";
+          errEl.textContent = "קוד גבאי (" + code + ") לא נמצא במערכת.";
           errEl.classList.remove('hidden');
-          localStorage.removeItem('gabai_code');
+          localStorage.removeItem('syn_gabai_code');
           return;
         }
 
-        currentDocId = found[0];
-        localStorage.setItem('gabai_code', code);
-        document.getElementById('auth-gate').classList.add('hidden');
-        document.getElementById('gabai-app').classList.remove('hidden');
+        synDocId = found[0];
+        localStorage.setItem('syn_gabai_code', code);
 
-        onValue(ref(db, "synagogues/" + currentDocId), (d) => {
-          if (!d.exists()) return;
-          synData = d.val();
-          renderAll();
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard-screen').classList.remove('hidden');
+
+        onValue(ref(db, "synagogues/" + synDocId), (docSnap) => {
+          if (!docSnap.exists()) return;
+          currentData = docSnap.val();
+          renderDashboard();
         });
       } catch (err) {
-        errEl.textContent = "שגיאת חיבור: " + (err.message || err);
+        errEl.textContent = "שגיאה בהתחברות: " + (err.message || err);
         errEl.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = "כניסה לניהול";
+        btn.textContent = "כניסה לניהול הלוח";
       }
     }
 
-    document.getElementById('btn-gabai-logout').addEventListener('click', () => {
-      localStorage.removeItem('gabai_code');
-      location.href = 'gabai.html';
-    });
+    function renderDashboard() {
+      document.getElementById('hdr-syn-name').textContent = currentData.name || 'בית הכנסת';
+      document.getElementById('hdr-tv-code').textContent = currentData.displayCode || '--';
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll('.tab-sec').forEach(el => el.classList.add('hidden'));
-        document.getElementById('sec-' + tab).classList.remove('hidden');
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
-        btn.classList.add('tab-active');
-      });
-    });
-
-    async function syncUpdate(partialData) {
-      if (!currentDocId) return;
-      await update(ref(db, "synagogues/" + currentDocId), partialData);
-      const badge = document.getElementById('save-badge');
-      badge.classList.remove('hidden');
-      setTimeout(() => badge.classList.add('hidden'), 1800);
-    }
-
-    function calcRemainingText(expiryDate) {
-      if (!expiryDate) return "ללא הגבלת זמן";
-      const end = new Date(expiryDate + "T23:59:59");
-      const diffDays = Math.ceil((end.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) return "פג תוקף";
-      if (diffDays === 0) return "מסתיים היום";
-      return `${diffDays} ימים נותרו`;
-    }
-
-    function renderAll() {
-      document.getElementById('syn-title').textContent = synData.name || 'בית הכנסת';
-
-      // תפילות
-      const prayers = synData.prayers || [];
-      document.getElementById('prayers-list').innerHTML = prayers.map((p, idx) => `
-        <div class="card-box p-3 rounded-2xl border flex items-center justify-between">
-          <div>
-            <span class="font-bold">${p.title}</span>
-            <span class="font-mono font-bold text-amber-500 mr-2">${p.time}</span>
-            ${p.note ? `<div class="text-xs opacity-70">${p.note}</div>` : ''}
-          </div>
-          <button type="button" data-del-field="prayers" data-del-idx="${idx}" class="del-item-btn text-rose-500 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">מחק</button>
-        </div>
-      `).join('');
-
-      // שיעורים
-      const lessons = synData.lessons || [];
-      document.getElementById('lessons-list').innerHTML = lessons.map((l, idx) => `
-        <div class="card-box p-3 rounded-2xl border flex items-center justify-between">
-          <div>
-            <div class="font-bold">${l.title}</div>
-            <div class="text-xs opacity-75">${l.rabbi || ''} • <span class="text-amber-500 font-bold">${l.schedule}</span></div>
-          </div>
-          <button type="button" data-del-field="lessons" data-del-idx="${idx}" class="del-item-btn text-rose-500 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">מחק</button>
-        </div>
-      `).join('');
-
-      // מודעות
-      const flyers = synData.flyers || [];
-      document.getElementById('flyers-list').innerHTML = flyers.map((f, idx) => `
-        <div class="card-box rounded-2xl overflow-hidden border">
-          <img src="${f.image}" class="w-full h-32 object-cover">
-          <div class="p-2 flex items-center justify-between">
-            <span class="text-xs font-bold truncate">${f.title || 'מודעה'}</span>
-            <button type="button" data-del-field="flyers" data-del-idx="${idx}" class="del-item-btn text-rose-500 text-xs font-bold cursor-pointer">מחק</button>
-          </div>
-        </div>
-      `).join('');
-
-      // אזכרות
-      const memorials = synData.memorials || [];
-      document.getElementById('memorials-list').innerHTML = memorials.map((m, idx) => `
-        <div class="card-box p-3 rounded-2xl border flex items-center justify-between">
-          <div>
-            <div class="font-bold">🕯️ ${m.name}</div>
-            <div class="text-xs opacity-75">${m.kind || 'יום פטירה'}${m.date ? ' • ' + m.date : ''}</div>
-          </div>
-          <button type="button" data-del-field="memorials" data-del-idx="${idx}" class="del-item-btn text-rose-500 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">מחק</button>
-        </div>
-      `).join('');
-
-      // הודעות פס רץ
-      const tickerItems = Array.isArray(synData.tickerItems) && synData.tickerItems.length > 0
-        ? synData.tickerItems
-        : (synData.tickerText ? [synData.tickerText] : []);
-      document.getElementById('ticker-items-list').innerHTML = tickerItems.map((txt, idx) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-500/20 text-sm">
-          <span>${txt}</span>
-          <button type="button" data-del-ticker="${idx}" class="del-ticker-btn text-rose-500 text-xs font-bold shrink-0 cursor-pointer">מחק</button>
-        </div>
-      `).join('');
-
-      // עיצוב
-      document.getElementById('d-theme').value = synData.theme || 'royal-blue';
-      document.getElementById('d-ornaments').checked = synData.showOrnaments !== false;
-      document.getElementById('d-duration').value = synData.slideDuration || 10;
-      document.getElementById('d-halacha').value = synData.dailyHalacha || '';
-
-      // חשבון
-      document.getElementById('acc-syn-name').textContent = synData.name || '-';
-      document.getElementById('acc-gabai-name').textContent = synData.gabaiName || '-';
-      document.getElementById('acc-gabai-code').textContent = synData.gabaiCode || '-';
-      document.getElementById('acc-expiry').textContent = synData.expiryDate || 'ללא הגבלה';
-      document.getElementById('acc-remaining').textContent = calcRemainingText(synData.expiryDate);
-    }
-
-    document.body.addEventListener('click', async (e) => {
-      const delItem = e.target.closest('.del-item-btn');
-      if (delItem) {
-        const arr = [...(synData[delItem.dataset.delField] || [])];
-        arr.splice(Number(delItem.dataset.delIdx), 1);
-        await syncUpdate({ [delItem.dataset.delField]: arr });
-        return;
+      const badge = document.getElementById('hdr-status-badge');
+      if (currentData.status === 'active') {
+        badge.textContent = "פעיל";
+        badge.className = "text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+      } else {
+        badge.textContent = "מושהה";
+        badge.className = "text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40";
       }
 
-      const delTicker = e.target.closest('.del-ticker-btn');
-      if (delTicker) {
-        const base = Array.isArray(synData.tickerItems) && synData.tickerItems.length > 0
-          ? [...synData.tickerItems]
-          : (synData.tickerText ? [synData.tickerText] : []);
-        base.splice(Number(delTicker.dataset.delTicker), 1);
-        await syncUpdate({ tickerItems: base });
-      }
+      renderPrayers();
+      renderLessons();
+      renderFlyers();
+      renderMemorials();
+      renderTicker();
+      renderDesignControls();
+      renderAccountInfo();
+    }
+
+    // תפילות
+    const prayersArr = () => Array.isArray(currentData.prayers) ? currentData.prayers : [];
+
+    document.getElementById('add-prayer-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!synDocId) return;
+      const title = document.getElementById('prayer-title').value.trim();
+      const time = document.getElementById('prayer-time').value.trim();
+      const note = document.getElementById('prayer-note').value.trim();
+      if (!title || !time) return;
+
+      const updated = [...prayersArr(), { title, time, note }];
+      await update(ref(db, "synagogues/" + synDocId), { prayers: updated });
+      e.target.reset();
     });
 
-    document.getElementById('btn-add-prayer').addEventListener('click', async () => {
-      const title = document.getElementById('p-title').value.trim();
-      const time = document.getElementById('p-time-picker').value;
-      const note = document.getElementById('p-note').value.trim();
-      if (!title || !time) return alert("נא לבחור שם תפילה ושעה");
-      await syncUpdate({ prayers: [...(synData.prayers || []), { title, time, note }] });
-      document.getElementById('p-title').value = '';
-      document.getElementById('p-time-picker').value = '';
-      document.getElementById('p-note').value = '';
+    function renderPrayers() {
+      const list = prayersArr();
+      document.getElementById('prayers-list').innerHTML = list.length
+        ? list.map((p, idx) => `
+            <div class="card-surface border rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-base">${p.title} <span class="font-mono text-amber-400 mr-2">${p.time}</span></div>
+                ${p.note ? `<div class="text-xs muted-text">${p.note}</div>` : ''}
+              </div>
+              <button onclick="window.deletePrayer(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">מחק</button>
+            </div>
+          `).join('')
+        : `<div class="card-surface border rounded-xl p-6 text-center muted-text text-sm">עדיין לא נוספו תפילות</div>`;
+    }
+
+    window.deletePrayer = async (idx) => {
+      if (!synDocId) return;
+      const updated = prayersArr().filter((_, i) => i !== idx);
+      await update(ref(db, "synagogues/" + synDocId), { prayers: updated });
+    };
+
+    // שיעורים
+    const lessonsArr = () => Array.isArray(currentData.lessons) ? currentData.lessons : [];
+
+    document.getElementById('add-lesson-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!synDocId) return;
+      const title = document.getElementById('lesson-title').value.trim();
+      const rabbi = document.getElementById('lesson-rabbi').value.trim();
+      const schedule = document.getElementById('lesson-schedule').value.trim();
+      if (!title || !schedule) return;
+
+      const updated = [...lessonsArr(), { title, rabbi, schedule }];
+      await update(ref(db, "synagogues/" + synDocId), { lessons: updated });
+      e.target.reset();
     });
 
-    document.getElementById('btn-add-lesson').addEventListener('click', async () => {
-      const title = document.getElementById('l-title').value.trim();
-      const rabbi = document.getElementById('l-rabbi').value.trim();
-      const time = document.getElementById('l-time-picker').value;
-      const dayNote = document.getElementById('l-day-note').value.trim();
-      if (!title || !time) return alert("נא להזין נושא שיעור ושעה");
-      const schedule = dayNote ? `${dayNote} • ${time}` : time;
-      await syncUpdate({ lessons: [...(synData.lessons || []), { title, rabbi, schedule }] });
-      document.getElementById('l-title').value = '';
-      document.getElementById('l-rabbi').value = '';
-      document.getElementById('l-time-picker').value = '';
-      document.getElementById('l-day-note').value = '';
-    });
+    function renderLessons() {
+      const list = lessonsArr();
+      document.getElementById('lessons-list').innerHTML = list.length
+        ? list.map((l, idx) => `
+            <div class="card-surface border rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-base text-amber-400">${l.title}</div>
+                <div class="text-xs muted-text">${l.rabbi ? l.rabbi + ' • ' : ''}${l.schedule}</div>
+              </div>
+              <button onclick="window.deleteLesson(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">מחק</button>
+            </div>
+          `).join('')
+        : `<div class="card-surface border rounded-xl p-6 text-center muted-text text-sm">עדיין לא נוספו שיעורים</div>`;
+    }
 
-    document.getElementById('btn-add-memorial').addEventListener('click', async () => {
-      const name = document.getElementById('m-name').value.trim();
-      const kind = document.getElementById('m-kind').value;
-      const pickedDate = document.getElementById('m-date-picker').value;
-      const customHeb = document.getElementById('m-hebrew-custom').value.trim();
-      if (!name) return alert("נא להזין שם הנפטר/ת");
-      const dateStr = customHeb || (pickedDate ? new Date(pickedDate).toLocaleDateString('he-IL') : '');
-      await syncUpdate({ memorials: [...(synData.memorials || []), { name, kind, date: dateStr }] });
-      document.getElementById('m-name').value = '';
-      document.getElementById('m-date-picker').value = '';
-      document.getElementById('m-hebrew-custom').value = '';
-    });
+    window.deleteLesson = async (idx) => {
+      if (!synDocId) return;
+      const updated = lessonsArr().filter((_, i) => i !== idx);
+      await update(ref(db, "synagogues/" + synDocId), { lessons: updated });
+    };
 
-    document.getElementById('btn-add-ticker').addEventListener('click', async () => {
-      const input = document.getElementById('ticker-new-item');
-      const txt = input.value.trim();
-      if (!txt) return;
-      const base = Array.isArray(synData.tickerItems) && synData.tickerItems.length > 0
-        ? [...synData.tickerItems]
-        : (synData.tickerText ? [synData.tickerText] : []);
-      base.push(txt);
-      await syncUpdate({ tickerItems: base });
-      input.value = '';
-    });
+    // מודעות עם דחיסה אוטומטית
+    const flyersArr = () => Array.isArray(currentData.flyers) ? currentData.flyers : [];
 
-    document.getElementById('fl-file').addEventListener('change', (event) => {
-      const file = event.target.files[0];
+    document.getElementById('flyer-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      const statusEl = document.getElementById('upload-status');
-      statusEl.classList.remove('hidden');
+      document.getElementById('flyer-file-label').textContent = file.name;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = (ev) => {
         const img = new Image();
-        img.onload = async () => {
+        img.onload = () => {
+          const maxW = 1000;
+          const scale = img.width > maxW ? maxW / img.width : 1;
           const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 1280;
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
           canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
-          const title = document.getElementById('fl-title').value.trim();
-          await syncUpdate({ flyers: [...(synData.flyers || []), { title, image: compressedBase64 }] });
-
-          document.getElementById('fl-title').value = '';
-          event.target.value = '';
-          statusEl.classList.add('hidden');
+          pendingFlyerBase64 = canvas.toDataURL('image/jpeg', 0.72);
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('btn-save-design').addEventListener('click', async () => {
-      await syncUpdate({
-        theme: document.getElementById('d-theme').value,
-        showOrnaments: document.getElementById('d-ornaments').checked,
-        slideDuration: Number(document.getElementById('d-duration').value) || 10,
-        dailyHalacha: document.getElementById('d-halacha').value
-      });
+    document.getElementById('add-flyer-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!synDocId || !pendingFlyerBase64) return;
+      const title = document.getElementById('flyer-title').value.trim();
+
+      const updated = [...flyersArr(), { title, image: pendingFlyerBase64 }];
+      await update(ref(db, "synagogues/" + synDocId), { flyers: updated });
+      pendingFlyerBase64 = null;
+      document.getElementById('flyer-file-label').textContent = "בחר תמונה מהמכשיר";
+      e.target.reset();
     });
+
+    function renderFlyers() {
+      const list = flyersArr();
+      document.getElementById('flyers-list').innerHTML = list.length
+        ? list.map((f, idx) => `
+            <div class="card-surface border rounded-xl p-3 space-y-2">
+              <img src="${f.image}" class="w-full h-36 object-cover rounded-lg border border-slate-700">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold truncate">${f.title || 'מודעה'}</span>
+                <button onclick="window.deleteFlyer(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">מחק</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="card-surface border rounded-xl p-6 text-center muted-text text-sm col-span-full">עדיין לא הועלו מודעות</div>`;
+    }
+
+    window.deleteFlyer = async (idx) => {
+      if (!synDocId) return;
+      const updated = flyersArr().filter((_, i) => i !== idx);
+      await update(ref(db, "synagogues/" + synDocId), { flyers: updated });
+    };
+
+    // אזכרות
+    const memorialsArr = () => Array.isArray(currentData.memorials) ? currentData.memorials : [];
+
+    document.getElementById('add-memorial-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!synDocId) return;
+      const name = document.getElementById('memorial-name').value.trim();
+      const kind = document.getElementById('memorial-kind').value;
+      const date = document.getElementById('memorial-date').value.trim();
+      if (!name) return;
+
+      const updated = [...memorialsArr(), { name, kind, date }];
+      await update(ref(db, "synagogues/" + synDocId), { memorials: updated });
+      e.target.reset();
+    });
+
+    function renderMemorials() {
+      const list = memorialsArr();
+      document.getElementById('memorials-list').innerHTML = list.length
+        ? list.map((m, idx) => `
+            <div class="card-surface border rounded-xl p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold">🕯️ ${m.name}</div>
+                <div class="text-xs muted-text">${m.kind || 'יום פטירה'}${m.date ? ' • ' + m.date : ''}</div>
+              </div>
+              <button onclick="window.deleteMemorial(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">מחק</button>
+            </div>
+          `).join('')
+        : `<div class="card-surface border rounded-xl p-6 text-center muted-text text-sm col-span-full">עדיין לא נוספו אזכרות</div>`;
+    }
+
+    window.deleteMemorial = async (idx) => {
+      if (!synDocId) return;
+      const updated = memorialsArr().filter((_, i) => i !== idx);
+      await update(ref(db, "synagogues/" + synDocId), { memorials: updated });
+    };
+
+    // הודעות רצות
+    const tickerArr = () => Array.isArray(currentData.tickerItems) ? currentData.tickerItems : [];
+
+    document.getElementById('add-ticker-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!synDocId) return;
+      const text = document.getElementById('ticker-input').value.trim();
+      if (!text) return;
+
+      const updated = [...tickerArr(), text];
+      await update(ref(db, "synagogues/" + synDocId), { tickerItems: updated });
+      e.target.reset();
+    });
+
+    function renderTicker() {
+      const list = tickerArr();
+      document.getElementById('ticker-list').innerHTML = list.length
+        ? list.map((t, idx) => `
+            <div class="card-surface border rounded-xl p-3 flex items-center justify-between gap-3">
+              <span class="text-sm font-bold">${t}</span>
+              <button onclick="window.deleteTicker(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-600/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">מחק</button>
+            </div>
+          `).join('')
+        : `<div class="card-surface border rounded-xl p-6 text-center muted-text text-sm">אין הודעות פעילות בפס הרץ</div>`;
+    }
+
+    window.deleteTicker = async (idx) => {
+      if (!synDocId) return;
+      const updated = tickerArr().filter((_, i) => i !== idx);
+      await update(ref(db, "synagogues/" + synDocId), { tickerItems: updated });
+    };
+
+    // עיצוב, רקע חצי-שקוף וסליידר שקיפות
+    const bgEnabledEl = document.getElementById('gabai-bg-enabled');
+    const bgOpacityEl = document.getElementById('gabai-bg-opacity');
+    const bgOpacityLabelEl = document.getElementById('gabai-bg-opacity-label');
+    const bgStatusEl = document.getElementById('gabai-bg-status');
+
+    function renderDesignControls() {
+      const enabled = currentData.bgEnabled !== undefined ? currentData.bgEnabled : true;
+      const opacity = currentData.bgOpacity !== undefined ? Number(currentData.bgOpacity) : 35;
+
+      bgEnabledEl.checked = enabled;
+      bgOpacityEl.value = String(opacity);
+      bgOpacityLabelEl.textContent = opacity + "%";
+
+      document.getElementById('design-theme').value = currentData.theme || 'royal-blue';
+      document.getElementById('design-city').value = currentData.city || 'Jerusalem';
+      document.getElementById('design-slide-duration').value = currentData.slideDuration || 10;
+      document.getElementById('design-ornaments').checked = currentData.showOrnaments !== false;
+      document.getElementById('design-halacha').value = currentData.dailyHalacha || '';
+    }
+
+    bgEnabledEl.addEventListener('change', async () => {
+      if (!synDocId) return;
+      await update(ref(db, "synagogues/" + synDocId), { bgEnabled: bgEnabledEl.checked });
+    });
+
+    bgOpacityEl.addEventListener('input', () => {
+      bgOpacityLabelEl.textContent = bgOpacityEl.value + "%";
+    });
+
+    bgOpacityEl.addEventListener('change', async () => {
+      if (!synDocId) return;
+      await update(ref(db, "synagogues/" + synDocId), { bgOpacity: Number(bgOpacityEl.value) });
+    });
+
+    document.getElementById('gabai-bg-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !synDocId) return;
+
+      bgStatusEl.textContent = "מעבד רקע...";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const maxW = 1280;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.72);
+          await update(ref(db, "synagogues/" + synDocId), {
+            customBgImage: compressedBase64,
+            bgEnabled: true
+          });
+          bgStatusEl.textContent = "הרקע עודכן על המסך";
+          setTimeout(() => { bgStatusEl.textContent = ""; }, 2500);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('gabai-bg-reset').addEventListener('click', async () => {
+      if (!synDocId) return;
+      await update(ref(db, "synagogues/" + synDocId), {
+        customBgImage: null,
+        bgEnabled: true
+      });
+      bgStatusEl.textContent = "הוחזר לרקע הכותל";
+      setTimeout(() => { bgStatusEl.textContent = ""; }, 2500);
+    });
+
+    document.getElementById('save-design-btn').addEventListener('click', async () => {
+      if (!synDocId) return;
+      const statusEl = document.getElementById('design-save-status');
+      await update(ref(db, "synagogues/" + synDocId), {
+        theme: document.getElementById('design-theme').value,
+        city: document.getElementById('design-city').value,
+        slideDuration: Number(document.getElementById('design-slide-duration').value) || 10,
+        showOrnaments: document.getElementById('design-ornaments').checked,
+        dailyHalacha: document.getElementById('design-halacha').value.trim()
+      });
+      statusEl.textContent = "נשמר בהצלחה";
+      setTimeout(() => { statusEl.textContent = ""; }, 2500);
+    });
+
+    function renderAccountInfo() {
+      document.getElementById('acc-syn-name').textContent = currentData.name || '--';
+      document.getElementById('acc-tv-code').textContent = currentData.displayCode || '--';
+      document.getElementById('acc-status').textContent = currentData.status === 'active' ? 'פעיל' : 'מושהה';
+      document.getElementById('acc-last-seen').textContent = currentData.lastSeen
+        ? new Date(currentData.lastSeen).toLocaleString('he-IL')
+        : 'טרם התחבר מסך';
+    }
   </script>
 </body>
 </html>
