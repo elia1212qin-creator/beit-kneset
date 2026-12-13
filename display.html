@@ -117,7 +117,7 @@
     }
 
     .side-box {
-      background: rgba(10, 22, 42, 0.78);
+      background: rgba(10, 22, 42, 0.8);
       border: 2px solid var(--gold-solid);
       border-radius: 12px;
       color: #ffffff;
@@ -128,6 +128,12 @@
       background: rgba(255, 255, 255, 0.08);
       border-bottom: 1px solid rgba(223, 179, 72, 0.28);
       border-radius: 6px;
+    }
+
+    .next-minyan-row {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.28) 0%, rgba(234, 179, 8, 0.14) 100%);
+      border: 1.5px solid #fde047 !important;
+      box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.2);
     }
 
     .parchment-board {
@@ -227,6 +233,16 @@
       animation: verticalScrollLoop 18s linear infinite;
     }
 
+    body.shabbat-quiet .marquee-track-infinite,
+    body.shabbat-quiet .ticker-marquee {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    body.shabbat-quiet .candle-flame {
+      animation: none !important;
+    }
+
     @keyframes verticalScrollLoop {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(0, -50%, 0); }
@@ -278,6 +294,14 @@
 
   <div id="bg-photo-layer"></div>
 
+  <!-- מסך חיסכון / כיבוי לילה -->
+  <div id="night-sleep-overlay" class="fixed inset-0 bg-black z-40 hidden items-center justify-center p-8 text-center">
+    <div class="space-y-2 opacity-50">
+      <div id="sleep-clock" class="font-mono text-4xl font-bold text-amber-200/70">00:00</div>
+      <div class="text-sm text-slate-400">מצב חיסכון לילה פעיל</div>
+    </div>
+  </div>
+
   <!-- מסך הפעלת TV -->
   <div id="activation-overlay" class="fixed inset-0 bg-slate-950/95 z-50 flex items-center justify-center p-6">
     <div class="max-w-md w-full bg-slate-900 border-2 border-amber-500/50 rounded-3xl p-8 text-center shadow-2xl">
@@ -306,7 +330,7 @@
 
     <!-- כותרת עליונה -->
     <header class="top-drape" style="padding: 8px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0;">
-      <div style="min-width: 250px;">
+      <div style="min-width: 260px;">
         <div class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <span id="day-status-title" class="font-torah" style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 900; line-height: 1.1;">טוען...</span>
           <span id="hebrew-date" class="font-torah" style="font-size: clamp(16px, 1.4vw, 20px); font-weight: 800;"></span>
@@ -318,6 +342,7 @@
         <div style="text-align:center; min-width:0;">
           <div style="font-size:11px; letter-spacing:0.22em; color:#ffe79c; font-weight:700; line-height:1;">בס״ד</div>
           <h1 id="board-syn-name" class="font-torah" style="font-size: clamp(28px, 2.7vw, 42px); font-weight: 900; color:#fff7d6; text-shadow: 0 2px 10px rgba(0,0,0,0.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15;">בית הכנסת</h1>
+          <div id="next-minyan-pill" style="display:none; margin-top:3px; font-size:12px; font-weight:800; color:#fde047; background:rgba(0,0,0,0.32); border:1px solid rgba(253,224,71,0.45); border-radius:999px; padding:1px 10px;"></div>
         </div>
 
         <div class="clock-banner">
@@ -326,7 +351,7 @@
         </div>
       </div>
 
-      <div style="min-width: 235px; text-align:left;">
+      <div style="min-width: 245px; text-align:left;">
         <div id="top-right-plaque" class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <span id="top-right-label" style="font-size: 14px; font-weight: 900;">שקיעה</span>
           <span id="top-right-value" style="font-family: monospace; font-size: clamp(17px, 1.5vw, 22px); font-weight: 900;">--:--</span>
@@ -337,6 +362,13 @@
         </div>
       </div>
     </header>
+
+    <!-- באנר התראה זמנית דחופה אם פעיל -->
+    <div id="urgent-banner" style="display:none; margin: 6px 12px 0 12px; padding: 7px 16px; border-radius: 12px; background: linear-gradient(90deg, rgba(185, 28, 28, 0.94) 0%, rgba(127, 29, 29, 0.94) 100%); border: 2px solid #fde047; color: #fffbeb; font-weight: 900; font-size: 15px; align-items:center; justify-content:space-between; gap:10px; box-shadow: 0 6px 18px rgba(0,0,0,0.4); flex-shrink:0;">
+      <span>🚨 הודעת מצב</span>
+      <span id="urgent-banner-text" style="flex:1; text-align:center;"></span>
+      <span id="urgent-banner-tag" style="font-size:11px; background:rgba(0,0,0,0.3); padding:2px 8px; border-radius:999px;">זמני</span>
+    </div>
 
     <!-- גוף הלוח -->
     <main class="middle-stage">
@@ -398,7 +430,7 @@
 
         <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(122,82,11,0.28); padding-top:6px; margin-top:6px; font-size:12px; color:#2b1a06; font-weight:800; flex-shrink:0;">
           <div id="slide-dots" style="display:flex; gap:6px; align-items:center;"></div>
-          <div>לוח בית הכנסת הדיגיטלי</div>
+          <div id="board-footer-status">לוח בית הכנסת הדיגיטלי</div>
         </div>
       </section>
 
@@ -555,6 +587,8 @@
     let loadedCityDateKey = null;
     let tzeitTodayMs = null;
     let havdalahTodayMs = null;
+    let isShabbatActive = false;
+    let lastSlidesSignature = "";
 
     function getIsraelParts(dateObj = new Date()) {
       const fmt = new Intl.DateTimeFormat("en-US", {
@@ -584,6 +618,7 @@
         dateStr: `${map.year}-${map.month}-${map.day}`,
         dayIdx: weekdayMap[map.weekday] ?? dateObj.getDay(),
         clockStr: `${hh}:${map.minute}:${map.second}`,
+        shortClockStr: `${hh}:${map.minute}`,
         gregorianStr: `${map.day}/${map.month}/${map.year}`,
         minutesSinceMidnight: hour24 * 60 + minuteNum + secondNum / 60
       };
@@ -611,7 +646,28 @@
       });
     }
 
-    // חישוב אסטרונומי מקומי לפי קואורדינטות ויום בשנה (כגיבוי אמין תמיד)
+    function parseTimeToMinutes(timeStr) {
+      if (!timeStr || typeof timeStr !== "string") return null;
+      const match = timeStr.trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!match) return null;
+      const h = Number(match[1]);
+      const m = Number(match[2]);
+      if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+      return h * 60 + m;
+    }
+
+    function isExpired(expiresAt) {
+      if (!expiresAt) return false;
+      const ts = new Date(expiresAt).getTime();
+      return !isNaN(ts) && Date.now() > ts;
+    }
+
+    function isNotYetActive(startsAt) {
+      if (!startsAt) return false;
+      const ts = new Date(startsAt).getTime();
+      return !isNaN(ts) && Date.now() < ts;
+    }
+
     function computeLocalSolarMinutes(lat, lng, year, month, day, zenithDeg = 90.833, isSunrise = false) {
       const toRad = d => d * Math.PI / 180;
       const toDeg = r => r * 180 / Math.PI;
@@ -647,7 +703,6 @@
       const T = H + RA - (0.06571 * t) - 6.622;
       let UT = ((T - lngHour) % 24 + 24) % 24;
 
-      // היסט שעון ישראל (+2 בחורף, +3 בקיץ)
       const isDST = (month > 3 && month < 10) || (month === 3 && day >= 25) || (month === 10 && day < 25);
       const offsetHours = isDST ? 3 : 2;
       return ((UT + offsetHours) * 60) % 1440;
@@ -725,12 +780,110 @@
       `).join("");
     }
 
+    function updateNightSleepMode(il) {
+      const overlay = document.getElementById('night-sleep-overlay');
+      const sleepClock = document.getElementById('sleep-clock');
+      if (!currentData || !currentData.sleepEnabled) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        return;
+      }
+
+      const startMin = parseTimeToMinutes(currentData.sleepStart || "01:00");
+      const endMin = parseTimeToMinutes(currentData.sleepEnd || "05:00");
+      if (startMin === null || endMin === null) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        return;
+      }
+
+      const cur = il.minutesSinceMidnight;
+      const inSleep = startMin <= endMin
+        ? (cur >= startMin && cur < endMin)
+        : (cur >= startMin || cur < endMin);
+
+      if (inSleep) {
+        sleepClock.textContent = il.shortClockStr;
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      } else {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+    }
+
+    function updateUrgentBanner() {
+      const banner = document.getElementById('urgent-banner');
+      const textEl = document.getElementById('urgent-banner-text');
+      const tagEl = document.getElementById('urgent-banner-tag');
+
+      if (!currentData || !currentData.urgentAlert || !currentData.urgentAlert.enabled || !currentData.urgentAlert.text) {
+        banner.style.display = 'none';
+        return;
+      }
+
+      if (isExpired(currentData.urgentAlert.expiresAt)) {
+        banner.style.display = 'none';
+        return;
+      }
+
+      textEl.textContent = currentData.urgentAlert.text;
+      if (currentData.urgentAlert.expiresAt) {
+        const expDate = new Date(currentData.urgentAlert.expiresAt);
+        tagEl.textContent = `עד ${expDate.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+      } else {
+        tagEl.textContent = "התראה פעילה";
+      }
+      banner.style.display = 'flex';
+    }
+
+    function updateNextMinyanHighlight(il) {
+      const pill = document.getElementById('next-minyan-pill');
+      const prayers = Array.isArray(currentData && currentData.prayers) ? currentData.prayers : [];
+      const curMin = il.minutesSinceMidnight;
+
+      let nextIdx = -1;
+      let bestDiff = Infinity;
+
+      prayers.forEach((p, idx) => {
+        const pMin = parseTimeToMinutes(p.time);
+        if (pMin === null) return;
+        const diff = pMin - curMin;
+        if (diff >= 0 && diff < bestDiff) {
+          bestDiff = diff;
+          nextIdx = idx;
+        }
+      });
+
+      document.querySelectorAll('#side-prayers-list .side-row').forEach((row, idx) => {
+        const realIdx = idx % Math.max(1, prayers.length);
+        if (nextIdx >= 0 && realIdx === nextIdx) {
+          row.classList.add('next-minyan-row');
+        } else {
+          row.classList.remove('next-minyan-row');
+        }
+      });
+
+      if (nextIdx >= 0) {
+        const p = prayers[nextIdx];
+        const minsLeft = Math.ceil(bestDiff);
+        const timePhrase = minsLeft === 0 ? "מייד" : minsLeft < 60 ? `בעוד ${minsLeft} דק׳` : `בשעה ${p.time}`;
+        pill.textContent = `תפילה הבאה: ${p.title} (${timePhrase})`;
+        pill.style.display = 'inline-block';
+      } else {
+        pill.style.display = 'none';
+      }
+    }
+
     function updateDayAndClock() {
       const now = new Date();
       const il = getIsraelParts(now);
 
       document.getElementById('live-clock').textContent = il.clockStr;
       document.getElementById('gregorian-date').textContent = il.gregorianStr;
+
+      updateNightSleepMode(il);
+      updateUrgentBanner();
 
       const activeCity = (currentData && currentData.city) || 'Jerusalem';
       const cityDateKey = `${activeCity}_${il.dateStr}`;
@@ -744,15 +897,16 @@
       const dayTitleEl = document.getElementById('day-status-title');
       const nowMs = now.getTime();
 
+      let shabbatNow = false;
       if (dayIdx === 6) {
         if (havdalahTodayMs && nowMs >= havdalahTodayMs) {
           dayTitleEl.textContent = "אור ליום ראשון";
+          shabbatNow = false;
         } else {
           dayTitleEl.textContent = "שבת שלום";
+          shabbatNow = true;
         }
       } else {
-        // מרגע צאת הכוכבים של היום ועד חצות הלילה (00:00), זה "אור ל..." היום הבא.
-        // אחרי חצות (למשל 02:04 לפנות בוקר), זה היום הנוכחי עצמו עד צאת הכוכבים של הערב.
         const isAfterSunsetBeforeMidnight = tzeitTodayMs
           ? (nowMs >= tzeitTodayMs && il.minutesSinceMidnight >= 12 * 60)
           : (il.minutesSinceMidnight >= 19 * 60);
@@ -764,10 +918,40 @@
           dayTitleEl.textContent = daysHe[dayIdx];
         }
       }
+
+      if (shabbatNow !== isShabbatActive) {
+        isShabbatActive = shabbatNow;
+        if (isShabbatActive) document.body.classList.add('shabbat-quiet');
+        else document.body.classList.remove('shabbat-quiet');
+        if (currentData) buildSlides();
+      }
+
+      document.getElementById('board-footer-status').textContent = isShabbatActive
+        ? "מצב שבת שקט • לוח בית הכנסת"
+        : "לוח בית הכנסת הדיגיטלי";
+
+      updateNextMinyanHighlight(il);
     }
 
     setInterval(updateDayAndClock, 1000);
     updateDayAndClock();
+
+    function saveLocalCache(code, data) {
+      try {
+        localStorage.setItem("syn_board_cache_" + code, JSON.stringify({ savedAt: Date.now(), data }));
+      } catch (_) {}
+    }
+
+    function loadLocalCache(code) {
+      try {
+        const raw = localStorage.getItem("syn_board_cache_" + code);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.data ? parsed.data : null;
+      } catch (_) {
+        return null;
+      }
+    }
 
     const savedTvCode = localStorage.getItem('syn_tv_code');
     if (savedTvCode) {
@@ -787,15 +971,25 @@
       btn.disabled = true;
       btn.textContent = "מחבר מסך...";
 
+      const cached = loadLocalCache(code);
+      if (cached) {
+        synDocId = cached._docId || code;
+        currentData = cached;
+        document.getElementById('activation-overlay').classList.add('hidden');
+        applyBoardState();
+      }
+
       try {
         const snap = await get(ref(db, "synagogues"));
         const all = snap.val() || {};
         const found = Object.entries(all).find(([_, d]) => (d.displayCode || '').toUpperCase() === code);
 
         if (!found) {
-          errEl.textContent = "קוד תצוגה (" + code + ") לא נמצא במערכת.";
-          errEl.classList.remove('hidden');
-          localStorage.removeItem('syn_tv_code');
+          if (!cached) {
+            errEl.textContent = "קוד תצוגה (" + code + ") לא נמצא במערכת.";
+            errEl.classList.remove('hidden');
+            localStorage.removeItem('syn_tv_code');
+          }
           return;
         }
 
@@ -811,12 +1005,15 @@
 
         onValue(ref(db, "synagogues/" + synDocId), (docSnap) => {
           if (!docSnap.exists()) return;
-          currentData = docSnap.val();
+          currentData = { ...docSnap.val(), _docId: synDocId };
+          saveLocalCache(code, currentData);
           applyBoardState();
         });
       } catch (err) {
-        errEl.textContent = "שגיאה בחיבור: " + (err.message || err);
-        errEl.classList.remove('hidden');
+        if (!cached) {
+          errEl.textContent = "שגיאה בחיבור: " + (err.message || err);
+          errEl.classList.remove('hidden');
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = "חבר מסך והפעל לוח";
@@ -831,7 +1028,20 @@
     });
 
     function updateTickerDisplay(items) {
-      const text = items.join("   ✦   ") + "   ✦   ";
+      const activeItems = (items || []).filter(item => {
+        if (typeof item === "string") return Boolean(item.trim());
+        if (!item || !item.text) return false;
+        if (isNotYetActive(item.startsAt)) return false;
+        if (isExpired(item.expiresAt)) return false;
+        return true;
+      }).map(item => typeof item === "string" ? item.trim() : item.text.trim());
+
+      if (isShabbatActive && currentData && currentData.shabbatPrep && currentData.shabbatPrep.note) {
+        activeItems.unshift("🕯️ " + currentData.shabbatPrep.note);
+      }
+
+      const finalArr = activeItems.length > 0 ? activeItems : ["ברוכים הבאים לבית הכנסת"];
+      const text = finalArr.join("   ✦   ") + "   ✦   ";
       document.getElementById('ticker-text-a').textContent = text;
       document.getElementById('ticker-text-b').textContent = text;
     }
@@ -847,7 +1057,7 @@
         suspEl.classList.remove('flex');
       }
 
-      document.body.className = `theme-${currentData.theme || 'royal-blue'}`;
+      document.body.className = `theme-${currentData.theme || 'royal-blue'}${isShabbatActive ? ' shabbat-quiet' : ''}`;
 
       const bgLayer = document.getElementById('bg-photo-layer');
       const bgEnabled = currentData.bgEnabled !== undefined ? currentData.bgEnabled : true;
@@ -873,20 +1083,36 @@
       document.getElementById('city-label').textContent = cityLabelsHe[city] || 'ירושלים';
       document.getElementById('daily-halacha-box').textContent = currentData.dailyHalacha || '';
 
-      const tickerArr = Array.isArray(currentData.tickerItems) && currentData.tickerItems.length > 0
-        ? currentData.tickerItems
-        : (currentData.tickerText ? [currentData.tickerText] : ["ברוכים הבאים לבית הכנסת"]);
-      updateTickerDisplay(tickerArr);
-
+      updateTickerDisplay(currentData.tickerItems || (currentData.tickerText ? [currentData.tickerText] : []));
+      updateUrgentBanner();
       renderSideLists();
 
       const il = getIsraelParts(new Date());
+      updateNightSleepMode(il);
+      updateNextMinyanHighlight(il);
+
       const cityDateKey = `${city}_${il.dateStr}`;
       if (loadedCityDateKey !== cityDateKey) {
         fetchZmanimAndEvents(city, il.dateStr);
       }
 
-      buildSlides();
+      const sig = JSON.stringify({
+        flyers: currentData.flyers || [],
+        lessons: currentData.lessons || [],
+        prayers: currentData.prayers || [],
+        memorials: currentData.memorials || [],
+        routineInfo: currentData.routineInfo || "",
+        shabbatPrep: currentData.shabbatPrep || {},
+        slideOrder: currentData.slideOrder || [],
+        pinnedSlideType: currentData.pinnedSlideType || "",
+        slideDuration: currentData.slideDuration || 10,
+        shabbat: isShabbatActive
+      });
+
+      if (sig !== lastSlidesSignature) {
+        lastSlidesSignature = sig;
+        buildSlides();
+      }
     }
 
     function setupInfiniteSideList(boxId, listId, rowsHtml, itemCount) {
@@ -894,7 +1120,7 @@
       const list = document.getElementById(listId);
       if (!box || !list) return;
 
-      if (itemCount <= 3) {
+      if (itemCount <= 3 || isShabbatActive) {
         list.className = "marquee-track-static";
         list.style.animationDuration = "";
         list.innerHTML = rowsHtml;
@@ -907,7 +1133,7 @@
     }
 
     function renderSideLists() {
-      const prayers = currentData.prayers || [];
+      const prayers = Array.isArray(currentData.prayers) ? currentData.prayers : [];
       const prayersHtml = prayers.length
         ? prayers.map(p => `
             <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:4px 7px;">
@@ -918,7 +1144,7 @@
         : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו תפילות</div>`;
       setupInfiniteSideList('side-prayers-box', 'side-prayers-list', prayersHtml, prayers.length);
 
-      const lessons = currentData.lessons || [];
+      const lessons = Array.isArray(currentData.lessons) ? currentData.lessons : [];
       const lessonsHtml = lessons.length
         ? lessons.map(l => `
             <div class="side-row" style="padding:4px 7px;">
@@ -931,6 +1157,8 @@
           `).join('')
         : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו שיעורים</div>`;
       setupInfiniteSideList('side-lessons-box', 'side-lessons-list', lessonsHtml, lessons.length);
+
+      updateNextMinyanHighlight(getIsraelParts(new Date()));
     }
 
     async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
@@ -955,7 +1183,6 @@
 
       loadedCityDateKey = `${city}_${today}`;
 
-      // מציגים מיד חישוב מקומי תקין כדי שלא יופיע --:--
       const fallback = buildFallbackZmanim(city, il);
       applyZmanimToUI(fallback, dayIdx);
 
@@ -963,7 +1190,7 @@
         const zmanUrl =
           `https://www.hebcal.com/zmanim?cfg=json&lat=${coord.lat}&lon=${coord.lng}&tzid=${encodeURIComponent(TZ)}&date=${today}`;
         const hebUrl =
-          `https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&ss=on&mf=on&c=on&b=${CANDLES_MINUTES_BEFORE_SUNSET}&geonameid=${geonameid}&lg=he`;
+          `https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&ss=on&mf=on&omer=on&c=on&b=${CANDLES_MINUTES_BEFORE_SUNSET}&geonameid=${geonameid}&lg=he`;
         const hDateUrl =
           `https://www.hebcal.com/converter?cfg=json&date=${today}&g2h=1`;
 
@@ -1037,23 +1264,54 @@
     }
 
     function buildSlides() {
-      slides = [];
+      const slideMap = {};
 
-      if (currentData.flyers && currentData.flyers.length > 0) {
-        currentData.flyers.forEach(f => {
-          slides.push({
-            html: `
-              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px;">
-                <img src="${f.image}" style="width:100%; height:100%; max-height:72vh; border-radius:12px; border:2px solid #9e7117; object-fit:contain; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
-                ${f.title ? `<div class="font-torah" style="margin-top:6px; font-size:clamp(20px, 2vw, 28px); font-weight:900; color:#1d160c;">${f.title}</div>` : ''}
+      if (isShabbatActive && currentData.shabbatPrep) {
+        const sp = currentData.shabbatPrep;
+        const shabbatPrayers = Array.isArray(sp.prayers) && sp.prayers.length > 0
+          ? sp.prayers
+          : (currentData.prayers || []);
+        slideMap["shabbat"] = {
+          html: `
+            <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="text-align:center; margin-bottom:6px;">
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">שבת קודש • זמני התפילות</span>
               </div>
-            `
-          });
-        });
+              <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center; overflow-y:auto;">
+                ${shabbatPrayers.map(p => `
+                  <div class="parchment-row" style="display:flex; align-items:center; justify-content:space-between; padding:9px 16px;">
+                    <div>
+                      <div class="font-torah" style="font-size:21px; font-weight:900; color:#1d160c;">${p.title}</div>
+                      ${p.note ? `<div style="font-size:12px; color:#5e3b05; font-weight:800;">${p.note}</div>` : ''}
+                    </div>
+                    <div style="font-family:monospace; font-size:24px; font-weight:900; color:#5e3b05;">${p.time}</div>
+                  </div>
+                `).join('')}
+              </div>
+              ${(sp.kiddush || sp.seudah || sp.note) ? `
+                <div class="parchment-row" style="margin-top:6px; padding:8px 14px; font-size:14px; font-weight:800; color:#3d2604; text-align:center;">
+                  ${[sp.kiddush ? 'קידוש: ' + sp.kiddush : '', sp.seudah ? 'סעודה שלישית: ' + sp.seudah : '', sp.note || ''].filter(Boolean).join(' • ')}
+                </div>
+              ` : ''}
+            </div>
+          `
+        };
+      }
+
+      const activeFlyers = (currentData.flyers || []).filter(f => !isNotYetActive(f.startsAt) && !isExpired(f.expiresAt));
+      if (activeFlyers.length > 0) {
+        slideMap["flyers"] = activeFlyers.map(f => ({
+          html: `
+            <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px;">
+              <img src="${f.image}" style="width:100%; height:100%; max-height:72vh; border-radius:12px; border:2px solid #9e7117; object-fit:contain; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
+              ${f.title ? `<div class="font-torah" style="margin-top:6px; font-size:clamp(20px, 2vw, 28px); font-weight:900; color:#1d160c;">${f.title}</div>` : ''}
+            </div>
+          `
+        }));
       }
 
       if (currentData.lessons && currentData.lessons.length > 0) {
-        slides.push({
+        slideMap["lessons"] = {
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
@@ -1072,11 +1330,11 @@
               </div>
             </div>
           `
-        });
+        };
       }
 
       if (currentData.prayers && currentData.prayers.length > 0) {
-        slides.push({
+        slideMap["prayers"] = {
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
@@ -1095,11 +1353,11 @@
               </div>
             </div>
           `
-        });
+        };
       }
 
       if (currentData.memorials && currentData.memorials.length > 0) {
-        slides.push({
+        slideMap["memorials"] = {
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
@@ -1118,7 +1376,43 @@
               </div>
             </div>
           `
-        });
+        };
+      }
+
+      if (currentData.routineInfo && String(currentData.routineInfo).trim()) {
+        const lines = String(currentData.routineInfo).split('\n').map(s => s.trim()).filter(Boolean);
+        slideMap["routine"] = {
+          html: `
+            <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="text-align:center; margin-bottom:8px;">
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">סדר יום ומידע לקהילה</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; overflow-y:auto;">
+                ${lines.map(line => `
+                  <div class="parchment-row" style="padding:11px 16px; font-size:20px; font-weight:800; color:#1d160c; text-align:center;">
+                    ${line}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `
+        };
+      }
+
+      const defaultOrder = isShabbatActive
+        ? ["shabbat", "memorials", "lessons", "flyers", "routine"]
+        : ["flyers", "lessons", "prayers", "memorials", "routine"];
+
+      const orderedKeys = Array.isArray(currentData.slideOrder) && currentData.slideOrder.length > 0
+        ? [...new Set([...currentData.slideOrder, ...defaultOrder])]
+        : defaultOrder;
+
+      slides = [];
+      for (const k of orderedKeys) {
+        const entry = slideMap[k];
+        if (!entry) continue;
+        if (Array.isArray(entry)) slides.push(...entry);
+        else slides.push(entry);
       }
 
       if (slides.length === 0) {
@@ -1132,6 +1426,13 @@
         });
       }
 
+      const pinned = currentData.pinnedSlideType;
+      if (pinned && slideMap[pinned]) {
+        const targetHtml = Array.isArray(slideMap[pinned]) ? slideMap[pinned][0].html : slideMap[pinned].html;
+        const foundIdx = slides.findIndex(s => s.html === targetHtml);
+        if (foundIdx >= 0) slideIndex = foundIdx;
+      }
+
       startSlideShow();
     }
 
@@ -1140,6 +1441,7 @@
       if (slideIndex >= slides.length) slideIndex = 0;
       renderCurrentSlide();
 
+      if (isShabbatActive || slides.length <= 1) return;
       const durationMs = (currentData.slideDuration || 10) * 1000;
       slideTimer = setInterval(() => {
         slideIndex = (slideIndex + 1) % slides.length;
@@ -1153,7 +1455,7 @@
       setTimeout(() => {
         container.innerHTML = slides[slideIndex].html;
         container.style.opacity = 1;
-      }, 150);
+      }, isShabbatActive ? 0 : 150);
 
       document.getElementById('slide-dots').innerHTML = slides.map((_, idx) => `
         <span style="height:8px; border-radius:999px; transition:all 0.25s; width:${idx === slideIndex ? '22px' : '8px'}; background:${idx === slideIndex ? '#5e3b05' : 'rgba(94,59,5,0.28)'};"></span>
