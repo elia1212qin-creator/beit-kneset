@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -114,6 +113,13 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="whatsapp-support-btn" title="שלח הודעת תמיכה בוואצאפ"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] border border-[#25D366]/40 text-xs font-extrabold cursor-pointer transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.01-2.43c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span>תמיכה</span>
+          </button>
           <button type="button" id="toggle-theme-mode-btn" title="החלף בין מצב כהה לבהיר"
             class="px-3 py-2 rounded-xl field border text-xs font-extrabold cursor-pointer">
             ☀️ / 🌙
@@ -275,7 +281,7 @@
         <div id="ticker-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- 6. עיצוב ולוח (רק ערכת נושא, עיר, עיטורים, משך שקופית והלכה יומית) -->
+      <!-- 6. עיצוב ולוח -->
       <section id="tab-design" class="tab-panel hidden">
         <div class="panel border rounded-2xl p-5 space-y-4">
           <h2 class="text-lg font-black text-amber-400">הגדרות עיצוב והלכה יומית</h2>
@@ -342,7 +348,7 @@
         </div>
       </section>
 
-      <!-- 7. רקע ושקיפות (כרטיסייה נפרדת וברורה) -->
+      <!-- 7. רקע ושקיפות -->
       <section id="tab-background" class="tab-panel hidden">
         <div class="panel border rounded-2xl p-5 space-y-5">
           <div class="flex items-center justify-between gap-4">
@@ -436,6 +442,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    const SUPPORT_WHATSAPP_WA_ME = "972548154699";
+
     const firebaseConfig = {
       apiKey: "AIzaSyATsCdD_7cuKu44Gr99_d0gdjKUcu91udw",
       authDomain: "betkneset-44b30.firebaseapp.com",
@@ -502,6 +510,31 @@
       location.reload();
     });
 
+    function getGabaiName() {
+      return currentData.gabaiName || currentData.contactName || currentData.managerName || "גבאי בית הכנסת";
+    }
+
+    function getSynName() {
+      return currentData.name || "בית הכנסת";
+    }
+
+    // פתיחת תמיכה בוואצאפ עם טקסט מוכן + שורה פתוחה לפירוט הבעיה
+    document.getElementById('whatsapp-support-btn').addEventListener('click', () => {
+      const synName = getSynName();
+      const gabaiName = getGabaiName();
+      const msg =
+`שלום וברכה ללוח החכם 🕯️
+פנייה מתוך פורטל הגבאי:
+
+שם בית הכנסת: ${synName}
+שם הגבאי: ${gabaiName}
+
+פירוט הפנייה / הבעיה:
+`;
+      const url = `https://wa.me/${SUPPORT_WHATSAPP_WA_ME}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
     async function loginGabai(code) {
       const errEl = document.getElementById('login-err');
       const btn = document.getElementById('gabai-login-btn');
@@ -554,15 +587,11 @@
       return "ללא הגבלה / לא הוזן תאריך";
     }
 
-    function getGabaiName() {
-      return currentData.gabaiName || currentData.contactName || currentData.managerName || "גבאי בית הכנסת";
-    }
-
     function renderDashboard() {
       const gabaiName = getGabaiName();
       const daysText = getRemainingDaysText();
 
-      document.getElementById('hdr-syn-name').textContent = currentData.name || 'בית הכנסת';
+      document.getElementById('hdr-syn-name').textContent = getSynName();
       document.getElementById('hdr-gabai-name').textContent = gabaiName;
       document.getElementById('hdr-days-badge').textContent = daysText;
       document.getElementById('hdr-tv-code').textContent = currentData.displayCode || '--';
@@ -586,7 +615,7 @@
       renderAccountInfo(gabaiName, daysText);
     }
 
-    // 1. תפילות (הוספה + עריכה + מחיקה)
+    // 1. תפילות
     const prayersArr = () => Array.isArray(currentData.prayers) ? currentData.prayers : [];
 
     document.getElementById('prayer-form').addEventListener('submit', async (e) => {
@@ -654,7 +683,7 @@
         : `<div class="panel border rounded-xl p-6 text-center sub text-sm">עדיין לא נוספו תפילות</div>`;
     }
 
-    // 2. שיעורים (הוספה + עריכה + מחיקה)
+    // 2. שיעורים
     const lessonsArr = () => Array.isArray(currentData.lessons) ? currentData.lessons : [];
 
     document.getElementById('lesson-form').addEventListener('submit', async (e) => {
@@ -950,7 +979,7 @@
       document.getElementById('acc-gabai-name').textContent = gabaiName;
       document.getElementById('acc-days-left').textContent = daysText;
       document.getElementById('acc-status').textContent = currentData.status === 'active' ? 'פעיל' : 'מושהה';
-      document.getElementById('acc-syn-name').textContent = currentData.name || '--';
+      document.getElementById('acc-syn-name').textContent = getSynName();
       document.getElementById('acc-tv-code').textContent = currentData.displayCode || '--';
       document.getElementById('acc-city').textContent = cityLabelsHe[currentData.city] || 'ירושלים';
       document.getElementById('acc-last-seen').textContent = currentData.lastSeen
