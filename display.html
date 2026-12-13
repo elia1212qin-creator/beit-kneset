@@ -8,74 +8,101 @@
   <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@500;700;900&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.88) 0%, rgba(24, 68, 132, 0.84) 55%, rgba(9, 27, 56, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #2b5999 0%, #6c9cd2 62%, #76a66a 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.88) 0%, rgba(240, 224, 178, 0.9) 100%);
-      --gold-grad: linear-gradient(180deg, #fff3c4 0%, #e5b84b 52%, #b88722 100%);
-      --gold-solid: #dfb348;
-      --gold-dark: #1c1104;
-      --ink-dark: #1d160c;
+      --curtain-top: linear-gradient(180deg, #0b336b 0%, #16549e 58%, #09244d 100%);
+      --stage-bg: linear-gradient(180deg, #c6dcf5 0%, #99bce6 48%, #77a3d6 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf6 0%, #f5ebd0 58%, #ead9ad 100%);
+      --gold-grad: linear-gradient(180deg, #fff6d1 0%, #ebd082 52%, #c99d3b 100%);
+      --gold-solid: #d5ab48;
+      --gold-dark: #102a54;
+      --ink-dark: #0f2952;
       --ink-light: #ffffff;
+      --panel-bg: rgba(11, 41, 84, 0.86);
+      --row-bg: rgba(255, 255, 255, 0.11);
+      --clock-bg: linear-gradient(180deg, #1b56a3 0%, #092145 100%);
     }
 
     body.theme-royal-blue {
-      --curtain-top: linear-gradient(180deg, rgba(12, 39, 80, 0.88) 0%, rgba(24, 68, 132, 0.84) 55%, rgba(9, 27, 56, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #2b5999 0%, #6c9cd2 62%, #76a66a 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(252, 244, 222, 0.88) 0%, rgba(240, 224, 178, 0.9) 100%);
-      --gold-solid: #dfb348;
-      --gold-dark: #1c1104;
-      --ink-dark: #1d160c;
+      --curtain-top: linear-gradient(180deg, #0b336b 0%, #16549e 58%, #09244d 100%);
+      --stage-bg: linear-gradient(180deg, #c6dcf5 0%, #99bce6 48%, #77a3d6 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf6 0%, #f5ebd0 58%, #ead9ad 100%);
+      --gold-grad: linear-gradient(180deg, #fff6d1 0%, #ebd082 52%, #c99d3b 100%);
+      --gold-solid: #d5ab48;
+      --gold-dark: #102a54;
+      --ink-dark: #0f2952;
       --ink-light: #ffffff;
+      --panel-bg: rgba(11, 41, 84, 0.86);
+      --row-bg: rgba(255, 255, 255, 0.11);
+      --clock-bg: linear-gradient(180deg, #1b56a3 0%, #092145 100%);
     }
 
     body.theme-bordeaux-gold {
-      --curtain-top: linear-gradient(180deg, rgba(58, 9, 20, 0.88) 0%, rgba(105, 19, 38, 0.84) 55%, rgba(41, 5, 13, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #5e1324 0%, #992942 65%, #470c19 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(253, 245, 224, 0.88) 0%, rgba(242, 226, 182, 0.9) 100%);
-      --gold-solid: #e4ba4f;
-      --gold-dark: #211004;
-      --ink-dark: #241307;
-      --ink-light: #fff9ec;
+      --curtain-top: linear-gradient(180deg, #4f0e1c 0%, #7d1930 58%, #360711 100%);
+      --stage-bg: linear-gradient(180deg, #f5e6d3 0%, #e6cfb3 55%, #d3b590 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf7 0%, #f6ebd1 60%, #ebd9ae 100%);
+      --gold-grad: linear-gradient(180deg, #fff5cf 0%, #e7c66d 52%, #be9132 100%);
+      --gold-solid: #d4a640;
+      --gold-dark: #3b0813;
+      --ink-dark: #3b0813;
+      --ink-light: #fffdf8;
+      --panel-bg: rgba(66, 12, 24, 0.88);
+      --row-bg: rgba(255, 248, 232, 0.11);
+      --clock-bg: linear-gradient(180deg, #7d1930 0%, #360711 100%);
     }
 
     body.theme-jerusalem-stone {
-      --curtain-top: linear-gradient(180deg, rgba(125, 89, 36, 0.88) 0%, rgba(166, 122, 55, 0.84) 55%, rgba(99, 68, 24, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #efe4cc 0%, #dfd0b0 65%, #c7b58e 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(255, 253, 247, 0.89) 0%, rgba(245, 235, 210, 0.91) 100%);
-      --gold-solid: #c99638;
-      --gold-dark: #1e1305;
-      --ink-dark: #24190c;
-      --ink-light: #fffdf7;
+      --curtain-top: linear-gradient(180deg, #6e4f25 0%, #997037 58%, #4d3617 100%);
+      --stage-bg: linear-gradient(180deg, #f4ece0 0%, #e3d5be 58%, #cfc0a4 100%);
+      --parchment-bg: linear-gradient(180deg, #fffefb 0%, #f7efe0 60%, #ece0c8 100%);
+      --gold-grad: linear-gradient(180deg, #fff6d6 0%, #e2bf6b 52%, #b5882c 100%);
+      --gold-solid: #c79838;
+      --gold-dark: #3b280e;
+      --ink-dark: #33220b;
+      --ink-light: #fffdf9;
+      --panel-bg: rgba(82, 58, 26, 0.88);
+      --row-bg: rgba(255, 250, 240, 0.12);
+      --clock-bg: linear-gradient(180deg, #997037 0%, #4d3617 100%);
     }
 
     body.theme-parchment {
-      --curtain-top: linear-gradient(180deg, rgba(110, 65, 18, 0.88) 0%, rgba(156, 94, 28, 0.84) 55%, rgba(82, 47, 10, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #e7cfa0 0%, #d4b274 68%, #bc934e 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(255, 248, 230, 0.89) 0%, rgba(240, 222, 181, 0.91) 100%);
-      --gold-solid: #c28732;
-      --gold-dark: #211003;
-      --ink-dark: #271504;
-      --ink-light: #fffaf0;
+      --curtain-top: linear-gradient(180deg, #16447e 0%, #2463ad 58%, #0e2e57 100%);
+      --stage-bg: linear-gradient(180deg, #e7eef7 0%, #cddbef 58%, #b3c8e6 100%);
+      --parchment-bg: linear-gradient(180deg, #ffffff 0%, #f8f2e4 62%, #efe4cc 100%);
+      --gold-grad: linear-gradient(180deg, #fff7db 0%, #ebd083 52%, #c59835 100%);
+      --gold-solid: #d2a642;
+      --gold-dark: #102a54;
+      --ink-dark: #0f2952;
+      --ink-light: #ffffff;
+      --panel-bg: rgba(16, 48, 92, 0.86);
+      --row-bg: rgba(255, 255, 255, 0.12);
+      --clock-bg: linear-gradient(180deg, #2463ad 0%, #0e2e57 100%);
     }
 
     body.theme-emerald-gold {
-      --curtain-top: linear-gradient(180deg, rgba(9, 51, 39, 0.88) 0%, rgba(18, 89, 68, 0.84) 55%, rgba(5, 33, 25, 0.92) 100%);
-      --stage-bg: linear-gradient(180deg, #1a664f 0%, #3d8f76 65%, #124737 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(251, 244, 223, 0.88) 0%, rgba(239, 224, 180, 0.9) 100%);
-      --gold-solid: #deb54b;
-      --gold-dark: #11241c;
-      --ink-dark: #10261e;
-      --ink-light: #f4fbf8;
+      --curtain-top: linear-gradient(180deg, #0b4636 0%, #146b53 58%, #072e23 100%);
+      --stage-bg: linear-gradient(180deg, #dff0ea 0%, #c1ded3 58%, #a2c9ba 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf7 0%, #f5ebd1 60%, #ead8ac 100%);
+      --gold-grad: linear-gradient(180deg, #fff6d4 0%, #e7c66d 52%, #be9132 100%);
+      --gold-solid: #d4a640;
+      --gold-dark: #093629;
+      --ink-dark: #083327;
+      --ink-light: #ffffff;
+      --panel-bg: rgba(10, 61, 47, 0.88);
+      --row-bg: rgba(255, 255, 255, 0.11);
+      --clock-bg: linear-gradient(180deg, #146b53 0%, #072e23 100%);
     }
 
     body.theme-obsidian-marble {
-      --curtain-top: linear-gradient(180deg, rgba(22, 26, 36, 0.9) 0%, rgba(39, 46, 63, 0.86) 55%, rgba(14, 17, 23, 0.94) 100%);
-      --stage-bg: linear-gradient(180deg, #252b3b 0%, #3a4257 65%, #191d28 100%);
-      --parchment-bg: linear-gradient(180deg, rgba(250, 243, 225, 0.89) 0%, rgba(237, 224, 190, 0.91) 100%);
-      --gold-solid: #ddb653;
-      --gold-dark: #121620;
-      --ink-dark: #161922;
-      --ink-light: #f8fafc;
+      --curtain-top: linear-gradient(180deg, #182234 0%, #273752 58%, #0f1624 100%);
+      --stage-bg: linear-gradient(180deg, #dbe3ef 0%, #bcc9dc 58%, #9fb0c9 100%);
+      --parchment-bg: linear-gradient(180deg, #fffdf8 0%, #f6ecda 60%, #eadbc0 100%);
+      --gold-grad: linear-gradient(180deg, #fff6d6 0%, #e8c973 52%, #bf9336 100%);
+      --gold-solid: #d5a843;
+      --gold-dark: #152033;
+      --ink-dark: #152033;
+      --ink-light: #ffffff;
+      --panel-bg: rgba(22, 32, 50, 0.9);
+      --row-bg: rgba(255, 255, 255, 0.11);
+      --clock-bg: linear-gradient(180deg, #273752 0%, #0f1624 100%);
     }
 
     * { box-sizing: border-box; }
@@ -111,65 +138,65 @@
     .gold-plaque {
       background: var(--gold-grad);
       color: var(--gold-dark);
-      border: 2px solid #fff7d6;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.85);
-      border-radius: 10px;
+      border: 2px solid #fff9e3;
+      box-shadow: 0 4px 14px rgba(10, 28, 60, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
     }
 
     .side-box {
-      background: rgba(10, 22, 42, 0.8);
-      border: 2px solid var(--gold-solid);
-      border-radius: 12px;
+      background: var(--panel-bg);
+      border: 2.5px solid var(--gold-solid);
+      border-radius: 14px;
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 22px rgba(9, 28, 58, 0.22);
     }
 
     .side-row {
-      background: rgba(255, 255, 255, 0.08);
-      border-bottom: 1px solid rgba(223, 179, 72, 0.28);
-      border-radius: 6px;
+      background: var(--row-bg);
+      border-bottom: 1px solid rgba(255, 232, 163, 0.25);
+      border-radius: 8px;
     }
 
     .next-minyan-row {
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.28) 0%, rgba(234, 179, 8, 0.14) 100%);
-      border: 1.5px solid #fde047 !important;
-      box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.2);
+      background: linear-gradient(90deg, rgba(255, 240, 168, 0.34) 0%, rgba(235, 208, 130, 0.18) 100%);
+      border: 1.5px solid #fff3b0 !important;
+      box-shadow: inset 0 0 10px rgba(255, 243, 176, 0.28);
     }
 
     .parchment-board {
       background: var(--parchment-bg);
       color: var(--ink-dark);
       border: 4px solid var(--gold-solid);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 0 0 2px #7a520b;
-      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(10, 28, 60, 0.24), inset 0 0 0 2px #8c6417;
+      border-radius: 16px;
       position: relative;
     }
 
     .parchment-row {
-      background: rgba(122, 82, 11, 0.08);
-      border: 1px solid rgba(122, 82, 11, 0.28);
-      border-radius: 10px;
+      background: rgba(16, 42, 84, 0.055);
+      border: 1.5px solid rgba(140, 100, 23, 0.32);
+      border-radius: 12px;
     }
 
     .top-drape {
       background: var(--curtain-top);
       border-bottom: 3px solid var(--gold-solid);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(9, 28, 58, 0.25);
       position: relative;
     }
 
     .clock-banner {
-      background: linear-gradient(180deg, #1b4988 0%, #09172e 100%);
+      background: var(--clock-bg);
       border: 3px solid var(--gold-solid);
-      border-radius: 16px;
-      padding: 6px 20px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 226, 130, 0.28);
+      border-radius: 18px;
+      padding: 6px 22px;
+      box-shadow: 0 6px 18px rgba(9, 28, 58, 0.35), inset 0 0 12px rgba(255, 240, 175, 0.3);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      min-width: 195px;
+      min-width: 205px;
     }
 
     .corner-cap {
@@ -179,14 +206,14 @@
       max-width: 32px;
       max-height: 32px;
       pointer-events: none;
-      color: #7a520b;
+      color: #8c6417;
     }
 
     .urn-decor {
-      width: 56px;
-      height: 100px;
-      max-width: 56px;
-      max-height: 100px;
+      width: 54px;
+      height: 96px;
+      max-width: 54px;
+      max-height: 96px;
       flex-shrink: 0;
     }
 
@@ -205,9 +232,9 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 21% 58% 21%;
-      gap: 10px;
-      padding: 8px 12px;
+      grid-template-columns: 22% 56% 22%;
+      gap: 12px;
+      padding: 10px 14px;
     }
 
     .marquee-box {
@@ -222,13 +249,13 @@
     .marquee-track-static {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .marquee-track-infinite {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
       will-change: transform;
       animation: verticalScrollLoop 18s linear infinite;
     }
@@ -252,7 +279,7 @@
       overflow: hidden;
       flex: 1;
       min-width: 0;
-      height: 28px;
+      height: 30px;
       position: relative;
       display: flex;
       align-items: center;
@@ -272,14 +299,14 @@
     }
 
     .brand-card {
-      background: rgba(9, 20, 38, 0.92);
+      background: rgba(10, 36, 74, 0.92);
       border: 1.5px solid var(--gold-solid);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 5px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(9, 28, 58, 0.25);
     }
 
     @keyframes flameFlicker {
@@ -329,85 +356,85 @@
   <div class="board-layout">
 
     <!-- כותרת עליונה -->
-    <header class="top-drape" style="padding: 8px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0;">
-      <div style="min-width: 260px;">
-        <div class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <span id="day-status-title" class="font-torah" style="font-size: clamp(20px, 1.8vw, 26px); font-weight: 900; line-height: 1.1;">טוען...</span>
-          <span id="hebrew-date" class="font-torah" style="font-size: clamp(16px, 1.4vw, 20px); font-weight: 800;"></span>
+    <header class="top-drape" style="padding: 9px 18px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0;">
+      <div style="min-width: 265px;">
+        <div class="gold-plaque" style="padding: 7px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span id="day-status-title" class="font-torah" style="font-size: clamp(21px, 1.85vw, 27px); font-weight: 900; line-height: 1.1;">טוען...</span>
+          <span id="hebrew-date" class="font-torah" style="font-size: clamp(17px, 1.45vw, 22px); font-weight: 800;"></span>
         </div>
-        <div id="special-events-line" style="font-size: 13px; font-weight: 800; color: #fff1b8; margin-top: 4px; padding-right: 4px;"></div>
+        <div id="special-events-line" style="font-size: 13.5px; font-weight: 800; color: #fff4c4; margin-top: 4px; padding-right: 4px;"></div>
       </div>
 
       <div style="display:flex; align-items:center; justify-content:center; gap:18px; flex:1; min-width:0;">
         <div style="text-align:center; min-width:0;">
-          <div style="font-size:11px; letter-spacing:0.22em; color:#ffe79c; font-weight:700; line-height:1;">בס״ד</div>
-          <h1 id="board-syn-name" class="font-torah" style="font-size: clamp(28px, 2.7vw, 42px); font-weight: 900; color:#fff7d6; text-shadow: 0 2px 10px rgba(0,0,0,0.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15;">בית הכנסת</h1>
-          <div id="next-minyan-pill" style="display:none; margin-top:3px; font-size:12px; font-weight:800; color:#fde047; background:rgba(0,0,0,0.32); border:1px solid rgba(253,224,71,0.45); border-radius:999px; padding:1px 10px;"></div>
+          <div style="font-size:11.5px; letter-spacing:0.22em; color:#ffe99e; font-weight:800; line-height:1;">בס״ד</div>
+          <h1 id="board-syn-name" class="font-torah" style="font-size: clamp(30px, 2.8vw, 44px); font-weight: 900; color:#fff9e0; text-shadow: 0 2px 10px rgba(0,0,0,0.45); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.15;">בית הכנסת</h1>
+          <div id="next-minyan-pill" style="display:none; margin-top:4px; font-size:12.5px; font-weight:800; color:#102a54; background:var(--gold-grad); border:1.5px solid #fff9e3; border-radius:999px; padding:2px 12px;"></div>
         </div>
 
         <div class="clock-banner">
-          <div id="live-clock" style="font-family: monospace; font-size: clamp(28px, 3.2vw, 44px); font-weight: 900; color: #fff3bd; line-height: 1; letter-spacing: 1px;">00:00:00</div>
-          <div id="gregorian-date" style="font-size: 12px; font-weight: 700; color: #f1f5f9; margin-top: 3px;">--/--/----</div>
+          <div id="live-clock" style="font-family: monospace; font-size: clamp(30px, 3.2vw, 46px); font-weight: 900; color: #fff6c9; line-height: 1; letter-spacing: 1px;">00:00:00</div>
+          <div id="gregorian-date" style="font-size: 12.5px; font-weight: 700; color: #f8fafc; margin-top: 3px;">--/--/----</div>
         </div>
       </div>
 
-      <div style="min-width: 245px; text-align:left;">
-        <div id="top-right-plaque" class="gold-plaque" style="padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <span id="top-right-label" style="font-size: 14px; font-weight: 900;">שקיעה</span>
-          <span id="top-right-value" style="font-family: monospace; font-size: clamp(17px, 1.5vw, 22px); font-weight: 900;">--:--</span>
+      <div style="min-width: 255px; text-align:left;">
+        <div id="top-right-plaque" class="gold-plaque" style="padding: 7px 15px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span id="top-right-label" style="font-size: 15px; font-weight: 900;">שקיעה</span>
+          <span id="top-right-value" style="font-family: monospace; font-size: clamp(18px, 1.55vw, 24px); font-weight: 900;">--:--</span>
         </div>
-        <div id="top-right-subline" style="font-size: 12px; font-weight: 700; color:#f8fafc; margin-top:4px; padding-left:4px;">
+        <div id="top-right-subline" style="font-size: 12.5px; font-weight: 700; color:#ffffff; margin-top:4px; padding-left:4px;">
           <span>צאת הכוכבים: </span>
-          <strong id="header-tzeit-val" style="font-family:monospace; color:#ffe79c;">--:--</strong>
+          <strong id="header-tzeit-val" style="font-family:monospace; color:#ffe99e;">--:--</strong>
         </div>
       </div>
     </header>
 
     <!-- באנר התראה זמנית דחופה אם פעיל -->
-    <div id="urgent-banner" style="display:none; margin: 6px 12px 0 12px; padding: 7px 16px; border-radius: 12px; background: linear-gradient(90deg, rgba(185, 28, 28, 0.94) 0%, rgba(127, 29, 29, 0.94) 100%); border: 2px solid #fde047; color: #fffbeb; font-weight: 900; font-size: 15px; align-items:center; justify-content:space-between; gap:10px; box-shadow: 0 6px 18px rgba(0,0,0,0.4); flex-shrink:0;">
+    <div id="urgent-banner" style="display:none; margin: 6px 14px 0 14px; padding: 8px 18px; border-radius: 12px; background: linear-gradient(90deg, #b91c1c 0%, #7f1d1d 100%); border: 2px solid #fde047; color: #fffbeb; font-weight: 900; font-size: 16px; align-items:center; justify-content:space-between; gap:10px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); flex-shrink:0;">
       <span>🚨 הודעת מצב</span>
       <span id="urgent-banner-text" style="flex:1; text-align:center;"></span>
-      <span id="urgent-banner-tag" style="font-size:11px; background:rgba(0,0,0,0.3); padding:2px 8px; border-radius:999px;">זמני</span>
+      <span id="urgent-banner-tag" style="font-size:12px; background:rgba(0,0,0,0.32); padding:2px 10px; border-radius:999px;">זמני</span>
     </div>
 
     <!-- גוף הלוח -->
     <main class="middle-stage">
 
       <!-- ימין: זמני היום + הלכה -->
-      <aside class="side-box" style="padding: 10px; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
+      <aside class="side-box" style="padding: 11px; display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
         <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
-          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(223,179,72,0.45); padding-bottom:5px; margin-bottom:5px;">
-            <h2 class="font-torah" style="font-size:19px; font-weight:900; color:#ffe79c; margin:0;">זמני היום</h2>
-            <span id="city-label" style="font-size:11px; background:rgba(223,179,72,0.2); color:#ffe79c; padding:2px 8px; border-radius:999px; font-weight:700;">ירושלים</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1.5px solid rgba(255,232,163,0.45); padding-bottom:6px; margin-bottom:6px;">
+            <h2 class="font-torah" style="font-size:21px; font-weight:900; color:#ffe99e; margin:0;">זמני היום</h2>
+            <span id="city-label" style="font-size:12px; background:rgba(255,232,163,0.2); color:#fff6c9; padding:2px 9px; border-radius:999px; font-weight:800;">ירושלים</span>
           </div>
-          <div id="zmanim-list" style="flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:13px;"></div>
+          <div id="zmanim-list" style="flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-size:14.5px;"></div>
         </div>
 
-        <div style="border-top:1px solid rgba(223,179,72,0.45); padding-top:6px; margin-top:6px; flex-shrink:0;">
-          <div style="font-size:12px; font-weight:800; color:#ffe79c; margin-bottom:2px;">❖ הלכה יומית</div>
-          <p id="daily-halacha-box" style="font-size:12px; line-height:1.35; margin:0; color:#f8fafc;"></p>
+        <div style="border-top:1.5px solid rgba(255,232,163,0.45); padding-top:7px; margin-top:7px; flex-shrink:0;">
+          <div style="font-size:13px; font-weight:900; color:#ffe99e; margin-bottom:2px;">❖ הלכה יומית</div>
+          <p id="daily-halacha-box" style="font-size:13px; line-height:1.4; margin:0; color:#ffffff; font-weight:500;"></p>
         </div>
       </aside>
 
       <!-- מרכז: לוח קלף מעוטר -->
-      <section class="parchment-board" style="padding: 10px 14px; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden;">
+      <section class="parchment-board" style="padding: 12px 16px; display:flex; flex-direction:column; justify-content:space-between; min-height:0; overflow:hidden;">
         <div class="parchment-corners">
-          <svg class="corner-cap" width="32" height="32" style="top:4px; right:4px;" viewBox="0 0 40 40" fill="none">
+          <svg class="corner-cap" width="32" height="32" style="top:5px; right:5px;" viewBox="0 0 40 40" fill="none">
             <path d="M36 4H14C7 4 4 7 4 14V24M36 4V26" stroke="currentColor" stroke-width="2.5"/>
           </svg>
-          <svg class="corner-cap" width="32" height="32" style="top:4px; left:4px; transform:scaleX(-1);" viewBox="0 0 40 40" fill="none">
+          <svg class="corner-cap" width="32" height="32" style="top:5px; left:5px; transform:scaleX(-1);" viewBox="0 0 40 40" fill="none">
             <path d="M36 4H14C7 4 4 7 4 14V24M36 4V26" stroke="currentColor" stroke-width="2.5"/>
           </svg>
-          <svg class="corner-cap" width="32" height="32" style="bottom:4px; right:4px; transform:scaleY(-1);" viewBox="0 0 40 40" fill="none">
+          <svg class="corner-cap" width="32" height="32" style="bottom:5px; right:5px; transform:scaleY(-1);" viewBox="0 0 40 40" fill="none">
             <path d="M36 4H14C7 4 4 7 4 14V24M36 4V26" stroke="currentColor" stroke-width="2.5"/>
           </svg>
-          <svg class="corner-cap" width="32" height="32" style="bottom:4px; left:4px; transform:scale(-1,-1);" viewBox="0 0 40 40" fill="none">
+          <svg class="corner-cap" width="32" height="32" style="bottom:5px; left:5px; transform:scale(-1,-1);" viewBox="0 0 40 40" fill="none">
             <path d="M36 4H14C7 4 4 7 4 14V24M36 4V26" stroke="currentColor" stroke-width="2.5"/>
           </svg>
         </div>
 
-        <div style="flex:1; min-height:0; display:flex; align-items:stretch; justify-content:space-between; gap:8px;">
-          <svg class="urn-decor" width="56" height="100" viewBox="0 0 70 120" fill="none" style="align-self:flex-end;">
+        <div style="flex:1; min-height:0; display:flex; align-items:stretch; justify-content:space-between; gap:10px;">
+          <svg class="urn-decor" width="54" height="96" viewBox="0 0 70 120" fill="none" style="align-self:flex-end;">
             <circle cx="24" cy="24" r="7" fill="#d9534f"/>
             <circle cx="38" cy="18" r="8" fill="#e67e22"/>
             <circle cx="48" cy="28" r="6" fill="#e74c3c"/>
@@ -418,7 +445,7 @@
 
           <div id="slide-container" class="slide-fade" style="flex:1; height:100%; width:100%; min-width:0; display:flex; flex-direction:column; justify-content:center;"></div>
 
-          <svg class="urn-decor" width="56" height="100" viewBox="0 0 70 120" fill="none" style="align-self:flex-end; transform:scaleX(-1);">
+          <svg class="urn-decor" width="54" height="96" viewBox="0 0 70 120" fill="none" style="align-self:flex-end; transform:scaleX(-1);">
             <circle cx="24" cy="24" r="7" fill="#d9534f"/>
             <circle cx="38" cy="18" r="8" fill="#e67e22"/>
             <circle cx="48" cy="28" r="6" fill="#e74c3c"/>
@@ -428,24 +455,24 @@
           </svg>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(122,82,11,0.28); padding-top:6px; margin-top:6px; font-size:12px; color:#2b1a06; font-weight:800; flex-shrink:0;">
+        <div style="display:flex; align-items:center; justify-content:space-between; border-top:1.5px solid rgba(140,100,23,0.28); padding-top:6px; margin-top:6px; font-size:12.5px; color:#0f2952; font-weight:800; flex-shrink:0;">
           <div id="slide-dots" style="display:flex; gap:6px; align-items:center;"></div>
           <div id="board-footer-status">לוח בית הכנסת הדיגיטלי</div>
         </div>
       </section>
 
       <!-- שמאל: תפילות הקהילה + שיעורי תורה -->
-      <aside class="side-box" style="padding: 10px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-height:0;">
+      <aside class="side-box" style="padding: 11px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-height:0;">
         <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
-          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45); flex-shrink:0;">תפילות הקהילה</h2>
-          <div id="side-prayers-box" class="marquee-box" style="font-size:13px;">
+          <h2 class="font-torah" style="font-size:20px; font-weight:900; color:#ffe99e; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1.5px solid rgba(255,232,163,0.45); flex-shrink:0;">תפילות הקהילה</h2>
+          <div id="side-prayers-box" class="marquee-box" style="font-size:14.5px;">
             <div id="side-prayers-list" class="marquee-track-static"></div>
           </div>
         </div>
 
-        <div style="flex:1; min-height:0; display:flex; flex-direction:column; border-top:1px solid rgba(223,179,72,0.45); padding-top:6px;">
-          <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45); flex-shrink:0;">שיעורי תורה</h2>
-          <div id="side-lessons-box" class="marquee-box" style="font-size:12px;">
+        <div style="flex:1; min-height:0; display:flex; flex-direction:column; border-top:1.5px solid rgba(255,232,163,0.45); padding-top:6px;">
+          <h2 class="font-torah" style="font-size:20px; font-weight:900; color:#ffe99e; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1.5px solid rgba(255,232,163,0.45); flex-shrink:0;">שיעורי תורה</h2>
+          <div id="side-lessons-box" class="marquee-box" style="font-size:13.5px;">
             <div id="side-lessons-list" class="marquee-track-static"></div>
           </div>
         </div>
@@ -454,21 +481,21 @@
     </main>
 
     <!-- פס הודעות רץ + כרטיס "הלוח החכם" וואצאפ -->
-    <footer class="top-drape" style="border-top:2px solid var(--gold-solid); border-bottom:none; padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:14px; overflow:hidden; flex-shrink:0;">
+    <footer class="top-drape" style="border-top:2px solid var(--gold-solid); border-bottom:none; padding: 7px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; overflow:hidden; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; overflow:hidden;">
-        <span class="gold-plaque" style="font-size:13px; font-weight:900; padding:3px 11px; flex-shrink:0;">הודעות</span>
+        <span class="gold-plaque" style="font-size:14px; font-weight:900; padding:3px 12px; flex-shrink:0;">הודעות</span>
         <div class="ticker-viewport">
           <div id="ticker-marquee" class="ticker-marquee">
-            <span id="ticker-text-a" style="font-size:clamp(15px,1.25vw,19px); font-weight:800; color:#ffe89e; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
-            <span id="ticker-text-b" style="font-size:clamp(15px,1.25vw,19px); font-weight:800; color:#ffe89e; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
+            <span id="ticker-text-a" style="font-size:clamp(16px,1.35vw,21px); font-weight:800; color:#fff3bd; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
+            <span id="ticker-text-b" style="font-size:clamp(16px,1.35vw,21px); font-weight:800; color:#fff3bd; padding-left:48px;">ברוכים הבאים לבית הכנסת</span>
           </div>
         </div>
       </div>
 
       <div id="reset-tv-btn" title="לחיצה כפולה לשינוי קוד מסך או התנתקות" class="brand-card shrink-0" style="cursor:pointer;">
         <div style="text-align:right; line-height:1.2;">
-          <div style="font-size:13px; font-weight:900; color:#ffe79c;">הלוח החכם</div>
-          <div id="brand-whatsapp-number" style="font-size:12px; font-weight:800; color:#f8fafc; direction:ltr; text-align:right;">054-815-4699</div>
+          <div style="font-size:13.5px; font-weight:900; color:#ffe99e;">הלוח החכם</div>
+          <div id="brand-whatsapp-number" style="font-size:12.5px; font-weight:800; color:#f8fafc; direction:ltr; text-align:right;">054-815-4699</div>
         </div>
         <span style="width:26px; height:26px; border-radius:999px; background:#25D366; color:#ffffff; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow: 0 2px 8px rgba(37,211,102,0.4);">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -751,12 +778,12 @@
         rightLabelEl.textContent = "כניסה / יציאת שבת";
         rightValEl.style.fontSize = "clamp(15px, 1.35vw, 19px)";
         rightValEl.textContent = `${candlesStr} • ${havdalahStr}`;
-        rightSubEl.innerHTML = `<span style="font-size:11px; opacity:0.92;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong></span>`;
+        rightSubEl.innerHTML = `<span style="font-size:11.5px; opacity:0.95;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe99e;">${tzeitStr}</strong></span>`;
       } else {
         rightLabelEl.textContent = "שקיעה";
         rightValEl.style.fontSize = "clamp(18px, 1.6vw, 24px)";
         rightValEl.textContent = sunsetStr;
-        rightSubEl.innerHTML = `<span>צאת הכוכבים: </span><strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong>`;
+        rightSubEl.innerHTML = `<span>צאת הכוכבים: </span><strong style="font-family:monospace; color:#ffe99e;">${tzeitStr}</strong>`;
       }
 
       const items = [
@@ -773,9 +800,9 @@
       ];
 
       document.getElementById("zmanim-list").innerHTML = items.map(i => `
-        <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:3px 7px;">
+        <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:3.5px 8px;">
           <span>${i.name}</span>
-          <span style="font-family:monospace; font-weight:700; color:#ffe79c;">${i.val}</span>
+          <span style="font-family:monospace; font-weight:800; color:#ffe99e;">${i.val}</span>
         </div>
       `).join("");
     }
@@ -1136,26 +1163,26 @@
       const prayers = Array.isArray(currentData.prayers) ? currentData.prayers : [];
       const prayersHtml = prayers.length
         ? prayers.map(p => `
-            <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:4px 7px;">
+            <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:4.5px 8px;">
               <span style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.title}</span>
-              <span style="font-family:monospace; font-weight:800; color:#ffe79c; margin-right:6px;">${p.time}</span>
+              <span style="font-family:monospace; font-weight:800; color:#ffe99e; margin-right:6px;">${p.time}</span>
             </div>
           `).join('')
-        : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו תפילות</div>`;
+        : `<div style="opacity:0.7; text-align:center; padding:6px;">לא הוזנו תפילות</div>`;
       setupInfiniteSideList('side-prayers-box', 'side-prayers-list', prayersHtml, prayers.length);
 
       const lessons = Array.isArray(currentData.lessons) ? currentData.lessons : [];
       const lessonsHtml = lessons.length
         ? lessons.map(l => `
-            <div class="side-row" style="padding:4px 7px;">
-              <div style="font-weight:700; color:#ffe79c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${l.title}</div>
-              <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.88;">
+            <div class="side-row" style="padding:4.5px 8px;">
+              <div style="font-weight:700; color:#ffe99e; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${l.title}</div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; opacity:0.92;">
                 <span>${l.rabbi || ''}</span>
                 <span style="font-weight:700;">${l.schedule}</span>
               </div>
             </div>
           `).join('')
-        : `<div style="opacity:0.65; text-align:center; padding:6px;">לא הוזנו שיעורים</div>`;
+        : `<div style="opacity:0.7; text-align:center; padding:6px;">לא הוזנו שיעורים</div>`;
       setupInfiniteSideList('side-lessons-box', 'side-lessons-list', lessonsHtml, lessons.length);
 
       updateNextMinyanHighlight(getIsraelParts(new Date()));
@@ -1275,21 +1302,21 @@
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:6px;">
-                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">שבת קודש • זמני התפילות</span>
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 26px; font-size:27px; font-weight:900;">שבת קודש • זמני התפילות</span>
               </div>
               <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center; overflow-y:auto;">
                 ${shabbatPrayers.map(p => `
                   <div class="parchment-row" style="display:flex; align-items:center; justify-content:space-between; padding:9px 16px;">
                     <div>
-                      <div class="font-torah" style="font-size:21px; font-weight:900; color:#1d160c;">${p.title}</div>
-                      ${p.note ? `<div style="font-size:12px; color:#5e3b05; font-weight:800;">${p.note}</div>` : ''}
+                      <div class="font-torah" style="font-size:22px; font-weight:900; color:#0f2952;">${p.title}</div>
+                      ${p.note ? `<div style="font-size:13px; color:#6e4909; font-weight:800;">${p.note}</div>` : ''}
                     </div>
-                    <div style="font-family:monospace; font-size:24px; font-weight:900; color:#5e3b05;">${p.time}</div>
+                    <div style="font-family:monospace; font-size:25px; font-weight:900; color:#102a54;">${p.time}</div>
                   </div>
                 `).join('')}
               </div>
               ${(sp.kiddush || sp.seudah || sp.note) ? `
-                <div class="parchment-row" style="margin-top:6px; padding:8px 14px; font-size:14px; font-weight:800; color:#3d2604; text-align:center;">
+                <div class="parchment-row" style="margin-top:6px; padding:8px 14px; font-size:15px; font-weight:800; color:#0f2952; text-align:center;">
                   ${[sp.kiddush ? 'קידוש: ' + sp.kiddush : '', sp.seudah ? 'סעודה שלישית: ' + sp.seudah : '', sp.note || ''].filter(Boolean).join(' • ')}
                 </div>
               ` : ''}
@@ -1304,7 +1331,7 @@
           html: `
             <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px;">
               <img src="${f.image}" style="width:100%; height:100%; max-height:72vh; border-radius:12px; border:2px solid #9e7117; object-fit:contain; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
-              ${f.title ? `<div class="font-torah" style="margin-top:6px; font-size:clamp(20px, 2vw, 28px); font-weight:900; color:#1d160c;">${f.title}</div>` : ''}
+              ${f.title ? `<div class="font-torah" style="margin-top:6px; font-size:clamp(21px, 2.1vw, 29px); font-weight:900; color:#0f2952;">${f.title}</div>` : ''}
             </div>
           `
         }));
@@ -1315,16 +1342,16 @@
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
-                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">שיעורי תורה</span>
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 26px; font-size:27px; font-weight:900;">שיעורי תורה</span>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; overflow-y:auto;">
                 ${currentData.lessons.map(l => `
                   <div class="parchment-row" style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px;">
                     <div style="text-align:right;">
-                      <div class="font-torah" style="font-size:22px; font-weight:900; color:#1d160c;">${l.title}</div>
-                      ${l.rabbi ? `<div style="font-size:13px; color:#5e3b05; font-weight:800;">${l.rabbi}</div>` : ''}
+                      <div class="font-torah" style="font-size:23px; font-weight:900; color:#0f2952;">${l.title}</div>
+                      ${l.rabbi ? `<div style="font-size:13.5px; color:#6e4909; font-weight:800;">${l.rabbi}</div>` : ''}
                     </div>
-                    <div style="font-family:monospace; font-size:23px; font-weight:900; color:#5e3b05;">${l.schedule}</div>
+                    <div style="font-family:monospace; font-size:24px; font-weight:900; color:#102a54;">${l.schedule}</div>
                   </div>
                 `).join('')}
               </div>
@@ -1338,16 +1365,16 @@
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
-                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">זמני התפילות</span>
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 26px; font-size:27px; font-weight:900;">זמני התפילות</span>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; overflow-y:auto;">
                 ${currentData.prayers.map(p => `
                   <div class="parchment-row" style="display:flex; align-items:center; justify-content:space-between; padding:10px 16px;">
                     <div>
-                      <div class="font-torah" style="font-size:22px; font-weight:900; color:#1d160c;">${p.title}</div>
-                      ${p.note ? `<div style="font-size:12px; color:#5e3b05; font-weight:800;">${p.note}</div>` : ''}
+                      <div class="font-torah" style="font-size:23px; font-weight:900; color:#0f2952;">${p.title}</div>
+                      ${p.note ? `<div style="font-size:13px; color:#6e4909; font-weight:800;">${p.note}</div>` : ''}
                     </div>
-                    <div style="font-family:monospace; font-size:25px; font-weight:900; color:#5e3b05;">${p.time}</div>
+                    <div style="font-family:monospace; font-size:26px; font-weight:900; color:#102a54;">${p.time}</div>
                   </div>
                 `).join('')}
               </div>
@@ -1361,15 +1388,15 @@
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
-                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">לעילוי נשמת</span>
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 26px; font-size:27px; font-weight:900;">לעילוי נשמת</span>
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1; align-content:center; overflow-y:auto;">
                 ${currentData.memorials.map(m => `
                   <div class="parchment-row" style="padding:10px 12px; display:flex; align-items:center; gap:8px;">
                     <div class="candle-flame" style="font-size:22px;">🕯️</div>
                     <div>
-                      <div class="font-torah" style="font-size:18px; font-weight:900; color:#1d160c;">${m.name}</div>
-                      <div style="font-size:12px; color:#5e3b05; font-weight:800;">${m.kind || 'יום פטירה'}${m.date ? ' • ' + m.date : ''}</div>
+                      <div class="font-torah" style="font-size:19px; font-weight:900; color:#0f2952;">${m.name}</div>
+                      <div style="font-size:12.5px; color:#6e4909; font-weight:800;">${m.kind || 'יום פטירה'}${m.date ? ' • ' + m.date : ''}</div>
                     </div>
                   </div>
                 `).join('')}
@@ -1385,11 +1412,11 @@
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; justify-content:space-between;">
               <div style="text-align:center; margin-bottom:8px;">
-                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 24px; font-size:25px; font-weight:900;">סדר יום ומידע לקהילה</span>
+                <span class="gold-plaque font-torah" style="display:inline-block; padding:4px 26px; font-size:27px; font-weight:900;">סדר יום ומידע לקהילה</span>
               </div>
               <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center; overflow-y:auto;">
                 ${lines.map(line => `
-                  <div class="parchment-row" style="padding:11px 16px; font-size:20px; font-weight:800; color:#1d160c; text-align:center;">
+                  <div class="parchment-row" style="padding:11px 16px; font-size:21px; font-weight:800; color:#0f2952; text-align:center;">
                     ${line}
                   </div>
                 `).join('')}
@@ -1419,8 +1446,8 @@
         slides.push({
           html: `
             <div style="height:100%; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px;">
-              <div class="font-torah" style="font-size:36px; font-weight:900; color:#1d160c; margin-bottom:8px;">ברוכים הבאים לבית הכנסת</div>
-              <div style="font-size:18px; color:#5e3b05; font-weight:800;">שערי תפילה ולימוד התורה פתוחים לפניכם</div>
+              <div class="font-torah" style="font-size:38px; font-weight:900; color:#0f2952; margin-bottom:8px;">ברוכים הבאים לבית הכנסת</div>
+              <div style="font-size:19px; color:#6e4909; font-weight:800;">שערי תפילה ולימוד התורה פתוחים לפניכם</div>
             </div>
           `
         });
@@ -1458,7 +1485,7 @@
       }, isShabbatActive ? 0 : 150);
 
       document.getElementById('slide-dots').innerHTML = slides.map((_, idx) => `
-        <span style="height:8px; border-radius:999px; transition:all 0.25s; width:${idx === slideIndex ? '22px' : '8px'}; background:${idx === slideIndex ? '#5e3b05' : 'rgba(94,59,5,0.28)'};"></span>
+        <span style="height:8px; border-radius:999px; transition:all 0.25s; width:${idx === slideIndex ? '22px' : '8px'}; background:${idx === slideIndex ? '#102a54' : 'rgba(16,42,84,0.26)'};"></span>
       `).join('');
     }
   </script>
