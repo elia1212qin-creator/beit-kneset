@@ -92,7 +92,6 @@
       user-select: none;
     }
 
-    /* שכבת רקע על כל המסך — נשלטת ע"י הגבאי (שקיפות/נוכחות ברורה יותר) */
     #bg-photo-layer {
       position: fixed;
       inset: 0;
@@ -205,7 +204,6 @@
       padding: 8px 12px;
     }
 
-    /* מיכל רשימה שגולל אינסופית כשיש עודף תוכן */
     .marquee-box {
       flex: 1;
       min-height: 0;
@@ -234,7 +232,6 @@
       100% { transform: translate3d(0, -50%, 0); }
     }
 
-    /* פס הודעות רץ תחתון יציב ותמיד נראה */
     .ticker-viewport {
       overflow: hidden;
       flex: 1;
@@ -405,7 +402,7 @@
         </div>
       </section>
 
-      <!-- שמאל: תפילות הקהילה (גלילה אינסופית כשיש הרבה) + שיעורי תורה (גלילה אינסופית כשיש הרבה) -->
+      <!-- שמאל: תפילות הקהילה + שיעורי תורה -->
       <aside class="side-box" style="padding: 10px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; min-height:0;">
         <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
           <h2 class="font-torah" style="font-size:18px; font-weight:900; color:#ffe79c; margin:0 0 5px 0; padding-bottom:4px; border-bottom:1px solid rgba(223,179,72,0.45); flex-shrink:0;">תפילות הקהילה</h2>
@@ -424,7 +421,7 @@
 
     </main>
 
-    <!-- פס הודעות רץ + כרטיס "הלוח החכם" וואצאפ (לחצן נסתר לחיצה כפולה לשינוי קוד/התנתקות) -->
+    <!-- פס הודעות רץ + כרטיס "הלוח החכם" וואצאפ -->
     <footer class="top-drape" style="border-top:2px solid var(--gold-solid); border-bottom:none; padding: 6px 14px; display:flex; align-items:center; justify-content:space-between; gap:14px; overflow:hidden; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; overflow:hidden;">
         <span class="gold-plaque" style="font-size:13px; font-weight:900; padding:3px 11px; flex-shrink:0;">הודעות</span>
@@ -436,7 +433,6 @@
         </div>
       </div>
 
-      <!-- מסגרת "הלוח החכם" + טלפון + אייקון וואצאפ (לחיצה כפולה לשינוי קוד/התנתקות) -->
       <div id="reset-tv-btn" title="לחיצה כפולה לשינוי קוד מסך או התנתקות" class="brand-card shrink-0" style="cursor:pointer;">
         <div style="text-align:right; line-height:1.2;">
           <div style="font-size:13px; font-weight:900; color:#ffe79c;">הלוח החכם</div>
@@ -456,8 +452,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // מספר הטלפון לוואצאפ בלבד ("הלוח החכם")
     const WHATSAPP_PHONE = "054-815-4699";
+    const CANDLES_MINUTES_BEFORE_SUNSET = 40;
+    const SUNSET_OFFSET_MINUTES = 0;
+    const TZ = "Asia/Jerusalem";
+
     document.getElementById('brand-whatsapp-number').textContent = WHATSAPP_PHONE;
 
     const firebaseConfig = {
@@ -528,6 +527,24 @@
       "Elad": 6693675, "Safed": 293825, "Tiberias": 293322, "Rehovot": 293725
     };
 
+    const cityCoords = {
+      "Jerusalem":    { lat: 31.7683, lng: 35.2137 },
+      "Bnei Brak":    { lat: 32.0853, lng: 34.8338 },
+      "Tel Aviv":     { lat: 32.0853, lng: 34.7818 },
+      "Haifa":        { lat: 32.7940, lng: 34.9896 },
+      "Ashdod":       { lat: 31.8044, lng: 34.6553 },
+      "Beer Sheva":   { lat: 31.2518, lng: 34.7913 },
+      "Netanya":      { lat: 32.3215, lng: 34.8532 },
+      "Petah Tikva":  { lat: 32.0841, lng: 34.8878 },
+      "Rishon LeZion":{ lat: 31.9730, lng: 34.7925 },
+      "Modiin Illit": { lat: 31.9324, lng: 35.0432 },
+      "Beitar Illit": { lat: 31.6980, lng: 35.1144 },
+      "Elad":         { lat: 32.0522, lng: 34.9516 },
+      "Safed":        { lat: 32.9646, lng: 35.4960 },
+      "Tiberias":     { lat: 32.7922, lng: 35.5312 },
+      "Rehovot":      { lat: 31.8928, lng: 34.8113 }
+    };
+
     const daysHe = ["יום ראשון", "יום שני", "יום שלישי", "יום רביעי", "יום חמישי", "ערב שבת", "שבת קודש"];
 
     let synDocId = null;
@@ -535,24 +552,217 @@
     let slides = [];
     let slideIndex = 0;
     let slideTimer = null;
-    let loadedCity = null;
+    let loadedCityDateKey = null;
     let tzeitTodayMs = null;
+    let havdalahTodayMs = null;
+
+    function getIsraelParts(dateObj = new Date()) {
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: TZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      const map = {};
+      for (const p of fmt.formatToParts(dateObj)) {
+        if (p.type !== "literal") map[p.type] = p.value;
+      }
+      const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const hour24 = Number(map.hour) % 24;
+      const minuteNum = Number(map.minute);
+      const secondNum = Number(map.second);
+      const hh = String(hour24).padStart(2, "0");
+      return {
+        year: Number(map.year),
+        month: Number(map.month),
+        day: Number(map.day),
+        dateStr: `${map.year}-${map.month}-${map.day}`,
+        dayIdx: weekdayMap[map.weekday] ?? dateObj.getDay(),
+        clockStr: `${hh}:${map.minute}:${map.second}`,
+        gregorianStr: `${map.day}/${map.month}/${map.year}`,
+        minutesSinceMidnight: hour24 * 60 + minuteNum + secondNum / 60
+      };
+    }
+
+    function formatMinutesToHHMM(totalMinutes, offsetMinutes = 0) {
+      if (typeof totalMinutes !== "number" || isNaN(totalMinutes)) return "--:--";
+      let m = Math.round(totalMinutes + offsetMinutes);
+      m = ((m % 1440) + 1440) % 1440;
+      const h = Math.floor(m / 60);
+      const min = m % 60;
+      return `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
+    }
+
+    function formatIsraelTime(dateOrIso, offsetMinutes = 0) {
+      if (!dateOrIso) return "--:--";
+      const dt = new Date(dateOrIso);
+      if (isNaN(dt.getTime())) return "--:--";
+      const shifted = new Date(dt.getTime() + offsetMinutes * 60000);
+      return shifted.toLocaleTimeString("he-IL", {
+        timeZone: TZ,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+    }
+
+    // חישוב אסטרונומי מקומי לפי קואורדינטות ויום בשנה (כגיבוי אמין תמיד)
+    function computeLocalSolarMinutes(lat, lng, year, month, day, zenithDeg = 90.833, isSunrise = false) {
+      const toRad = d => d * Math.PI / 180;
+      const toDeg = r => r * 180 / Math.PI;
+
+      const N1 = Math.floor(275 * month / 9);
+      const N2 = Math.floor((month + 9) / 12);
+      const N3 = 1 + Math.floor((year - 4 * Math.floor(year / 4) + 2) / 3);
+      const N = N1 - (N2 * N3) + day - 30;
+
+      const lngHour = lng / 15;
+      const t = isSunrise ? N + ((6 - lngHour) / 24) : N + ((18 - lngHour) / 24);
+
+      const M = (0.9856 * t) - 3.289;
+      let L = M + (1.916 * Math.sin(toRad(M))) + (0.020 * Math.sin(toRad(2 * M))) + 282.634;
+      L = ((L % 360) + 360) % 360;
+
+      let RA = toDeg(Math.atan(0.91764 * Math.tan(toRad(L))));
+      RA = ((RA % 360) + 360) % 360;
+
+      const Lquadrant = Math.floor(L / 90) * 90;
+      const RAquadrant = Math.floor(RA / 90) * 90;
+      RA = RA + (Lquadrant - RAquadrant);
+      RA = RA / 15;
+
+      const sinDec = 0.39782 * Math.sin(toRad(L));
+      const cosDec = Math.cos(Math.asin(sinDec));
+      const cosH = (Math.cos(toRad(zenithDeg)) - (sinDec * Math.sin(toRad(lat)))) / (cosDec * Math.cos(toRad(lat)));
+      if (cosH > 1 || cosH < -1) return null;
+
+      let H = isSunrise ? 360 - toDeg(Math.acos(cosH)) : toDeg(Math.acos(cosH));
+      H = H / 15;
+
+      const T = H + RA - (0.06571 * t) - 6.622;
+      let UT = ((T - lngHour) % 24 + 24) % 24;
+
+      // היסט שעון ישראל (+2 בחורף, +3 בקיץ)
+      const isDST = (month > 3 && month < 10) || (month === 3 && day >= 25) || (month === 10 && day < 25);
+      const offsetHours = isDST ? 3 : 2;
+      return ((UT + offsetHours) * 60) % 1440;
+    }
+
+    function buildFallbackZmanim(city, il) {
+      const coord = cityCoords[city] || cityCoords["Jerusalem"];
+      const sunriseMin = computeLocalSolarMinutes(coord.lat, coord.lng, il.year, il.month, il.day, 90.833, true) ?? 390;
+      const sunsetRawMin = computeLocalSolarMinutes(coord.lat, coord.lng, il.year, il.month, il.day, 90.833, false) ?? 1005;
+      const sunsetMin = sunsetRawMin + SUNSET_OFFSET_MINUTES;
+      const chatzotMin = (sunriseMin + sunsetMin) / 2;
+      const shaahZmanit = (sunsetMin - sunriseMin) / 12;
+
+      return {
+        alotHaShacharStr: formatMinutesToHHMM(sunriseMin - 72),
+        sunriseStr: formatMinutesToHHMM(sunriseMin),
+        sofZmanShmaMGAStr: formatMinutesToHHMM(sunriseMin + 3 * ((sunsetMin + 72 - (sunriseMin - 72)) / 12)),
+        sofZmanShmaStr: formatMinutesToHHMM(sunriseMin + 3 * shaahZmanit),
+        sofZmanTfillaStr: formatMinutesToHHMM(sunriseMin + 4 * shaahZmanit),
+        chatzotStr: formatMinutesToHHMM(chatzotMin),
+        minchaGedolaStr: formatMinutesToHHMM(chatzotMin + 0.5 * shaahZmanit),
+        plagHaMinchaStr: formatMinutesToHHMM(sunsetMin - 1.25 * shaahZmanit),
+        sunsetMin,
+        sunsetStr: formatMinutesToHHMM(sunsetMin),
+        tzeitMin: sunsetMin + 24,
+        tzeitStr: formatMinutesToHHMM(sunsetMin + 24),
+        candlesStr: formatMinutesToHHMM(sunsetMin - CANDLES_MINUTES_BEFORE_SUNSET),
+        havdalahStr: formatMinutesToHHMM(sunsetMin + 35)
+      };
+    }
+
+    function applyZmanimToUI(dataObj, dayIdx) {
+      const {
+        alotHaShacharStr, sunriseStr, sofZmanShmaMGAStr, sofZmanShmaStr, sofZmanTfillaStr,
+        chatzotStr, minchaGedolaStr, plagHaMinchaStr,
+        sunsetStr, tzeitStr, candlesStr, havdalahStr
+      } = dataObj;
+
+      document.getElementById("header-tzeit-val").textContent = tzeitStr;
+
+      const rightLabelEl = document.getElementById("top-right-label");
+      const rightValEl = document.getElementById("top-right-value");
+      const rightSubEl = document.getElementById("top-right-subline");
+
+      if (dayIdx === 5 || dayIdx === 6) {
+        rightLabelEl.textContent = "כניסה / יציאת שבת";
+        rightValEl.style.fontSize = "clamp(15px, 1.35vw, 19px)";
+        rightValEl.textContent = `${candlesStr} • ${havdalahStr}`;
+        rightSubEl.innerHTML = `<span style="font-size:11px; opacity:0.92;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong></span>`;
+      } else {
+        rightLabelEl.textContent = "שקיעה";
+        rightValEl.style.fontSize = "clamp(18px, 1.6vw, 24px)";
+        rightValEl.textContent = sunsetStr;
+        rightSubEl.innerHTML = `<span>צאת הכוכבים: </span><strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong>`;
+      }
+
+      const items = [
+        { name: "עלות השחר", val: alotHaShacharStr },
+        { name: "הנץ החמה", val: sunriseStr },
+        { name: "סוף זמן ק״ש (מג״א)", val: sofZmanShmaMGAStr },
+        { name: "סוף זמן ק״ש (גר״א)", val: sofZmanShmaStr },
+        { name: "סוף זמן תפילה", val: sofZmanTfillaStr },
+        { name: "חצות היום", val: chatzotStr },
+        { name: "מנחה גדולה", val: minchaGedolaStr },
+        { name: "פלג המנחה", val: plagHaMinchaStr },
+        { name: "שקיעת החמה", val: sunsetStr },
+        { name: "צאת הכוכבים", val: tzeitStr }
+      ];
+
+      document.getElementById("zmanim-list").innerHTML = items.map(i => `
+        <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:3px 7px;">
+          <span>${i.name}</span>
+          <span style="font-family:monospace; font-weight:700; color:#ffe79c;">${i.val}</span>
+        </div>
+      `).join("");
+    }
 
     function updateDayAndClock() {
       const now = new Date();
-      document.getElementById('live-clock').textContent = now.toLocaleTimeString('he-IL', { hour12: false });
-      document.getElementById('gregorian-date').textContent = now.toLocaleDateString('he-IL');
+      const il = getIsraelParts(now);
 
-      const dayIdx = now.getDay();
+      document.getElementById('live-clock').textContent = il.clockStr;
+      document.getElementById('gregorian-date').textContent = il.gregorianStr;
+
+      const activeCity = (currentData && currentData.city) || 'Jerusalem';
+      const cityDateKey = `${activeCity}_${il.dateStr}`;
+      if (loadedCityDateKey && loadedCityDateKey !== cityDateKey) {
+        tzeitTodayMs = null;
+        havdalahTodayMs = null;
+        fetchZmanimAndEvents(activeCity, il.dateStr);
+      }
+
+      const dayIdx = il.dayIdx;
       const dayTitleEl = document.getElementById('day-status-title');
+      const nowMs = now.getTime();
 
       if (dayIdx === 6) {
-        dayTitleEl.textContent = "שבת שלום";
-      } else if (tzeitTodayMs && now.getTime() >= tzeitTodayMs) {
-        const nextDayIdx = (dayIdx + 1) % 7;
-        dayTitleEl.textContent = nextDayIdx === 6 ? "אור לשבת קודש" : `אור ל${daysHe[nextDayIdx]}`;
+        if (havdalahTodayMs && nowMs >= havdalahTodayMs) {
+          dayTitleEl.textContent = "אור ליום ראשון";
+        } else {
+          dayTitleEl.textContent = "שבת שלום";
+        }
       } else {
-        dayTitleEl.textContent = daysHe[dayIdx];
+        // מרגע צאת הכוכבים של היום ועד חצות הלילה (00:00), זה "אור ל..." היום הבא.
+        // אחרי חצות (למשל 02:04 לפנות בוקר), זה היום הנוכחי עצמו עד צאת הכוכבים של הערב.
+        const isAfterSunsetBeforeMidnight = tzeitTodayMs
+          ? (nowMs >= tzeitTodayMs && il.minutesSinceMidnight >= 12 * 60)
+          : (il.minutesSinceMidnight >= 19 * 60);
+
+        if (isAfterSunsetBeforeMidnight) {
+          const nextDayIdx = (dayIdx + 1) % 7;
+          dayTitleEl.textContent = nextDayIdx === 6 ? "אור לשבת קודש" : `אור ל${daysHe[nextDayIdx]}`;
+        } else {
+          dayTitleEl.textContent = daysHe[dayIdx];
+        }
       }
     }
 
@@ -639,7 +849,6 @@
 
       document.body.className = `theme-${currentData.theme || 'royal-blue'}`;
 
-      // נוכחות רקע בולטת יותר (אם הגבאי שם 60% ומעלה, הרקע נראה היטב; אם שם נמוך, שקוף יותר)
       const bgLayer = document.getElementById('bg-photo-layer');
       const bgEnabled = currentData.bgEnabled !== undefined ? currentData.bgEnabled : true;
       const rawOpacity = currentData.bgOpacity !== undefined ? Number(currentData.bgOpacity) : 70;
@@ -659,8 +868,9 @@
         el.style.display = showOrnaments ? 'block' : 'none';
       });
 
+      const city = currentData.city || 'Jerusalem';
       document.getElementById('board-syn-name').textContent = currentData.name || 'בית הכנסת';
-      document.getElementById('city-label').textContent = cityLabelsHe[currentData.city] || 'ירושלים';
+      document.getElementById('city-label').textContent = cityLabelsHe[city] || 'ירושלים';
       document.getElementById('daily-halacha-box').textContent = currentData.dailyHalacha || '';
 
       const tickerArr = Array.isArray(currentData.tickerItems) && currentData.tickerItems.length > 0
@@ -670,9 +880,10 @@
 
       renderSideLists();
 
-      if (loadedCity !== currentData.city) {
-        loadedCity = currentData.city;
-        fetchZmanimAndEvents(currentData.city || 'Jerusalem');
+      const il = getIsraelParts(new Date());
+      const cityDateKey = `${city}_${il.dateStr}`;
+      if (loadedCityDateKey !== cityDateKey) {
+        fetchZmanimAndEvents(city, il.dateStr);
       }
 
       buildSlides();
@@ -690,7 +901,6 @@
         return;
       }
 
-      // שכפול כפול לגלילה רציפה וחוזרת על עצמה כשיש הרבה תוכן
       list.className = "marquee-track-infinite";
       list.style.animationDuration = `${Math.max(12, itemCount * 3)}s`;
       list.innerHTML = rowsHtml + rowsHtml;
@@ -723,93 +933,104 @@
       setupInfiniteSideList('side-lessons-box', 'side-lessons-list', lessonsHtml, lessons.length);
     }
 
-    async function fetchZmanimAndEvents(city) {
+    async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function fetchZmanimAndEvents(city, dateStr = null) {
+      const coord = cityCoords[city] || cityCoords["Jerusalem"];
       const geonameid = cityGeoIds[city] || 281184;
       const now = new Date();
-      const today = now.toISOString().split('T')[0];
-      const dayIdx = now.getDay();
+      const il = getIsraelParts(now);
+      const today = dateStr || il.dateStr;
+      const dayIdx = il.dayIdx;
+
+      loadedCityDateKey = `${city}_${today}`;
+
+      // מציגים מיד חישוב מקומי תקין כדי שלא יופיע --:--
+      const fallback = buildFallbackZmanim(city, il);
+      applyZmanimToUI(fallback, dayIdx);
 
       try {
-        const [zmanRes, hebRes, hDateRes] = await Promise.all([
-          fetch(`https://www.hebcal.com/zmanim?cfg=json&geonameid=${geonameid}&date=${today}`).then(r => r.json()),
-          fetch(`https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&ss=on&mf=on&c=on&geonameid=${geonameid}&lg=he`).then(r => r.json()),
-          fetch(`https://www.hebcal.com/converter?cfg=json&date=${today}&g2h=1`).then(r => r.json())
+        const zmanUrl =
+          `https://www.hebcal.com/zmanim?cfg=json&lat=${coord.lat}&lon=${coord.lng}&tzid=${encodeURIComponent(TZ)}&date=${today}`;
+        const hebUrl =
+          `https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=on&ss=on&mf=on&c=on&b=${CANDLES_MINUTES_BEFORE_SUNSET}&geonameid=${geonameid}&lg=he`;
+        const hDateUrl =
+          `https://www.hebcal.com/converter?cfg=json&date=${today}&g2h=1`;
+
+        const [zmanRes, hebRes, hDateRes] = await Promise.allSettled([
+          fetchJsonWithTimeout(zmanUrl),
+          fetchJsonWithTimeout(hebUrl),
+          fetchJsonWithTimeout(hDateUrl)
         ]);
 
-        const fmt = (iso) => iso ? new Date(iso).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }) : '--:--';
-        const fmtFromHebcalStr = (str) => {
-          if (!str) return '--:--';
-          const d = new Date(str);
-          return isNaN(d.getTime()) ? str : d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-        };
+        if (zmanRes.status === "fulfilled" && zmanRes.value && zmanRes.value.times) {
+          const t = zmanRes.value.times;
+          const sunsetDate = t.sunset
+            ? new Date(new Date(t.sunset).getTime() + SUNSET_OFFSET_MINUTES * 60000)
+            : null;
 
-        const t = zmanRes.times || {};
-        if (t.tzeit7083deg) {
-          tzeitTodayMs = new Date(t.tzeit7083deg).getTime();
+          tzeitTodayMs = t.tzeit7083deg ? new Date(t.tzeit7083deg).getTime() : null;
+
+          const havdalahItem = (hebRes.status === "fulfilled" && hebRes.value && Array.isArray(hebRes.value.items))
+            ? hebRes.value.items.find(x => x.category === "havdalah")
+            : null;
+          havdalahTodayMs = havdalahItem && havdalahItem.date
+            ? new Date(havdalahItem.date).getTime()
+            : tzeitTodayMs;
+
+          const candlesDate = sunsetDate
+            ? new Date(sunsetDate.getTime() - CANDLES_MINUTES_BEFORE_SUNSET * 60000)
+            : null;
+
+          applyZmanimToUI({
+            alotHaShacharStr: t.alotHaShachar ? formatIsraelTime(t.alotHaShachar) : fallback.alotHaShacharStr,
+            sunriseStr: t.sunrise ? formatIsraelTime(t.sunrise) : fallback.sunriseStr,
+            sofZmanShmaMGAStr: t.sofZmanShmaMGA ? formatIsraelTime(t.sofZmanShmaMGA) : fallback.sofZmanShmaMGAStr,
+            sofZmanShmaStr: t.sofZmanShma ? formatIsraelTime(t.sofZmanShma) : fallback.sofZmanShmaStr,
+            sofZmanTfillaStr: t.sofZmanTfilla ? formatIsraelTime(t.sofZmanTfilla) : fallback.sofZmanTfillaStr,
+            chatzotStr: t.chatzot ? formatIsraelTime(t.chatzot) : fallback.chatzotStr,
+            minchaGedolaStr: t.minchaGedola ? formatIsraelTime(t.minchaGedola) : fallback.minchaGedolaStr,
+            plagHaMinchaStr: t.plagHaMincha ? formatIsraelTime(t.plagHaMincha) : fallback.plagHaMinchaStr,
+            sunsetStr: sunsetDate ? formatIsraelTime(sunsetDate) : fallback.sunsetStr,
+            tzeitStr: t.tzeit7083deg ? formatIsraelTime(t.tzeit7083deg) : fallback.tzeitStr,
+            candlesStr: candlesDate ? formatIsraelTime(candlesDate) : fallback.candlesStr,
+            havdalahStr: havdalahTodayMs ? formatIsraelTime(havdalahTodayMs) : fallback.havdalahStr
+          }, dayIdx);
+
           updateDayAndClock();
         }
 
-        const sunsetStr = fmt(t.sunset);
-        const tzeitStr = fmt(t.tzeit7083deg);
-        document.getElementById('header-tzeit-val').textContent = tzeitStr;
-
-        const candleItem = (hebRes.items || []).find(x => x.category === 'candles');
-        const havdalahItem = (hebRes.items || []).find(x => x.category === 'havdalah');
-        const candlesTime = candleItem ? fmtFromHebcalStr(candleItem.date) : '--:--';
-        const havdalahTime = havdalahItem ? fmtFromHebcalStr(havdalahItem.date) : tzeitStr;
-
-        const rightLabelEl = document.getElementById('top-right-label');
-        const rightValEl = document.getElementById('top-right-value');
-        const rightSubEl = document.getElementById('top-right-subline');
-
-        if (dayIdx === 5 || dayIdx === 6) {
-          rightLabelEl.textContent = "כניסה / יציאת שבת";
-          rightValEl.style.fontSize = "clamp(15px, 1.35vw, 19px)";
-          rightValEl.textContent = `${candlesTime} • ${havdalahTime}`;
-          rightSubEl.innerHTML = `<span style="font-size:11px; opacity:0.92;">שקיעה: <strong style="font-family:monospace;">${sunsetStr}</strong> | צאת הכוכבים: <strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong></span>`;
-        } else {
-          rightLabelEl.textContent = "שקיעה";
-          rightValEl.style.fontSize = "clamp(18px, 1.6vw, 24px)";
-          rightValEl.textContent = sunsetStr;
-          rightSubEl.innerHTML = `<span>צאת הכוכבים: </span><strong style="font-family:monospace; color:#ffe79c;">${tzeitStr}</strong>`;
+        if (hDateRes.status === "fulfilled" && hDateRes.value && hDateRes.value.hebrew) {
+          document.getElementById("hebrew-date").textContent = hDateRes.value.hebrew;
         }
 
-        const items = [
-          { name: "עלות השחר", val: fmt(t.alotHaShachar) },
-          { name: "הנץ החמה", val: fmt(t.sunrise) },
-          { name: "סוף זמן ק״ש (מג״א)", val: fmt(t.sofZmanShmaMGA) },
-          { name: "סוף זמן ק״ש (גר״א)", val: fmt(t.sofZmanShma) },
-          { name: "סוף זמן תפילה", val: fmt(t.sofZmanTfilla) },
-          { name: "חצות היום", val: fmt(t.chatzot) },
-          { name: "מנחה גדולה", val: fmt(t.minchaGedola) },
-          { name: "פלג המנחה", val: fmt(t.plagHaMincha) },
-          { name: "שקיעת החמה", val: sunsetStr },
-          { name: "צאת הכוכבים", val: tzeitStr }
-        ];
+        if (hebRes.status === "fulfilled" && hebRes.value && Array.isArray(hebRes.value.items)) {
+          const items = hebRes.value.items;
+          const todayEvents = items
+            .filter(x => x.date === today && x.category !== "candles" && x.category !== "havdalah")
+            .map(x => x.hebrew);
 
-        document.getElementById('zmanim-list').innerHTML = items.map(i => `
-          <div class="side-row" style="display:flex; justify-content:space-between; align-items:center; padding:3px 7px;">
-            <span>${i.name}</span>
-            <span style="font-family:monospace; font-weight:700; color:#ffe79c;">${i.val}</span>
-          </div>
-        `).join('');
+          const parashaItem = items.find(
+            x => x.category === "parashat" && new Date(x.date) >= new Date(Date.now() - 86400000 * 6)
+          );
 
-        document.getElementById('hebrew-date').textContent = hDateRes.hebrew || '';
+          const eventParts = [...todayEvents];
+          if (parashaItem && !eventParts.includes(parashaItem.hebrew)) {
+            eventParts.push(parashaItem.hebrew);
+          }
 
-        const todayEvents = (hebRes.items || [])
-          .filter(x => x.date === today && x.category !== 'candles' && x.category !== 'havdalah')
-          .map(x => x.hebrew);
-
-        const parashaItem = (hebRes.items || []).find(
-          x => x.category === 'parashat' && new Date(x.date) >= new Date(Date.now() - 86400000 * 6)
-        );
-
-        const eventParts = [...todayEvents];
-        if (parashaItem && !eventParts.includes(parashaItem.hebrew)) {
-          eventParts.push(parashaItem.hebrew);
+          document.getElementById("special-events-line").textContent = eventParts.join(" • ");
         }
-
-        document.getElementById('special-events-line').textContent = eventParts.join(" • ");
       } catch (e) {
         console.error("שגיאה בטעינת זמני היום ואירועים", e);
       }
