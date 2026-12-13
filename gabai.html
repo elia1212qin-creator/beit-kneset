@@ -13,41 +13,41 @@
     }
 
     body.light-mode {
-      background: #f1f5f9;
-      color: #0f172a;
+      background: #e9eff7;
+      color: #0f2952;
     }
     body.light-mode .panel {
       background: #ffffff;
-      border-color: #e2e8f0;
-      color: #0f172a;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border-color: #cbd5e1;
+      color: #0f2952;
+      box-shadow: 0 4px 16px rgba(15, 41, 82, 0.06);
     }
     body.light-mode .field {
       background: #f8fafc;
       border-color: #cbd5e1;
-      color: #0f172a;
+      color: #0f2952;
     }
     body.light-mode .sub {
-      color: #64748b;
+      color: #475569;
     }
 
     body:not(.light-mode) {
-      background: radial-gradient(circle at 50% 0%, #172033 0%, #090d16 70%);
+      background: radial-gradient(circle at 50% 0%, #16325b 0%, #091324 72%);
       color: #f8fafc;
     }
     body:not(.light-mode) .panel {
-      background: rgba(15, 23, 42, 0.9);
-      border-color: rgba(148, 163, 184, 0.2);
+      background: rgba(13, 28, 52, 0.92);
+      border-color: rgba(213, 171, 72, 0.26);
       color: #f8fafc;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     body:not(.light-mode) .field {
-      background: #020617;
-      border-color: #334155;
+      background: #060e1c;
+      border-color: #2b3f5e;
       color: #f8fafc;
     }
     body:not(.light-mode) .sub {
-      color: #94a3b8;
+      color: #9fb2cc;
     }
 
     .font-torah { font-family: 'David Libre', serif; }
@@ -58,10 +58,10 @@
       flex-shrink: 0;
     }
     .nav-pill.active {
-      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-      color: #090d16;
+      background: linear-gradient(135deg, #fff3c4 0%, #e5be5c 100%);
+      color: #0f2952;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
+      box-shadow: 0 4px 12px rgba(229, 190, 92, 0.32);
     }
   </style>
 </head>
@@ -71,7 +71,7 @@
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-5">
     <div class="max-w-md w-full panel border rounded-3xl p-7 space-y-6">
       <div class="text-center space-y-1">
-        <div class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-1">
+        <div class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-1">
           הלוח החכם • פורטל גבאי
         </div>
         <h1 class="text-3xl font-torah font-black">ניהול לוח בית הכנסת</h1>
@@ -101,7 +101,7 @@
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="hdr-syn-name" class="font-torah text-xl sm:text-2xl font-black text-amber-400 truncate">בית הכנסת</h1>
+            <h1 id="hdr-syn-name" class="font-torah text-xl sm:text-2xl font-black text-amber-300 truncate">בית הכנסת</h1>
             <span id="hdr-status-badge" class="text-xs px-2.5 py-0.5 rounded-full font-extrabold">פעיל</span>
             <span id="hdr-days-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">-- ימים</span>
             <span id="sync-status-badge" class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">מסונכרן</span>
@@ -155,7 +155,7 @@
       <section id="tab-prayers" class="tab-panel space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 id="prayer-form-title" class="text-lg font-black text-amber-400">הוספת זמן תפילה</h2>
+            <h2 id="prayer-form-title" class="text-lg font-black text-amber-300">הוספת זמן תפילה</h2>
             <span id="prayers-count" class="text-xs font-bold sub">0 מניינים</span>
           </div>
 
@@ -186,7 +186,7 @@
       <section id="tab-lessons" class="tab-panel hidden space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 id="lesson-form-title" class="text-lg font-black text-amber-400">הוספת שיעור תורה</h2>
+            <h2 id="lesson-form-title" class="text-lg font-black text-amber-300">הוספת שיעור תורה</h2>
             <span id="lessons-count" class="text-xs font-bold sub">0 שיעורים</span>
           </div>
 
@@ -217,7 +217,7 @@
       <section id="tab-flyers" class="tab-panel hidden space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-black text-amber-400">העלאת מודעה לקרוסלה</h2>
+            <h2 class="text-lg font-black text-amber-300">העלאת מודעה לקרוסלה</h2>
             <span id="flyers-count" class="text-xs font-bold sub">0 מודעות</span>
           </div>
 
@@ -243,7 +243,7 @@
       <section id="tab-memorials" class="tab-panel hidden space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-black text-amber-400">הוספת אזכרה / לעילוי נשמת</h2>
+            <h2 class="text-lg font-black text-amber-300">הוספת אזכרה / לעילוי נשמת</h2>
             <span id="memorials-count" class="text-xs font-bold sub">0 רשומות</span>
           </div>
 
@@ -269,7 +269,7 @@
       <!-- 5. הודעות והתראות -->
       <section id="tab-ticker" class="tab-panel hidden space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
-          <h2 class="text-lg font-black text-amber-400">תבניות מהירות לפס הרץ</h2>
+          <h2 class="text-lg font-black text-amber-300">תבניות מהירות לפס הרץ</h2>
           <div class="flex flex-wrap gap-2">
             <button type="button" data-tpl="נא להשתיק מכשירים ניידים במהלך התפילה והשיעור" class="tpl-btn px-3 py-1.5 rounded-xl field border text-xs font-bold hover:border-amber-400 cursor-pointer">השתקת טלפונים</button>
             <button type="button" data-tpl="קידוש והתוועדות קהילתית מיד לאחר התפילה" class="tpl-btn px-3 py-1.5 rounded-xl field border text-xs font-bold hover:border-amber-400 cursor-pointer">קידוש לאחר תפילה</button>
@@ -290,7 +290,7 @@
           </form>
 
           <div class="field border rounded-xl p-3 text-xs">
-            <span class="font-bold text-amber-400">תצוגה מחוברת בלוח: </span>
+            <span class="font-bold text-amber-300">תצוגה מחוברת בלוח: </span>
             <span id="ticker-preview-line" class="font-medium"></span>
           </div>
         </div>
@@ -331,7 +331,7 @@
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h2 class="text-lg font-black text-amber-400">הכנה מהירה לשבת קודש</h2>
+              <h2 class="text-lg font-black text-amber-300">הכנה מהירה לשבת קודש</h2>
               <p class="text-xs sub">עדכן פרטי קידוש, סעודה שלישית והודעת שבת — ובשבת המסך יעבור אוטומטית למצב שבת רגוע ומכובד</p>
             </div>
             <button type="button" id="copy-prayers-to-shabbat-btn" class="px-3.5 py-2 rounded-xl field border text-xs font-extrabold cursor-pointer">
@@ -369,18 +369,18 @@
       <!-- 7. עיצוב וסדר שקופיות -->
       <section id="tab-design" class="tab-panel hidden space-y-4">
         <div class="panel border rounded-2xl p-5 space-y-4">
-          <h2 class="text-lg font-black text-amber-400">הגדרות עיצוב, סדר יום והלכה יומית</h2>
+          <h2 class="text-lg font-black text-amber-300">הגדרות עיצוב, סדר יום והלכה יומית</h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-extrabold mb-1.5">ערכת נושא ללוח</label>
+              <label class="block text-xs font-extrabold mb-1.5">סגנון צבעים ללוח</label>
               <select id="design-theme" class="w-full field border rounded-xl px-3.5 py-2.5 text-sm">
-                <option value="royal-blue">כחול מלכותי וקלף</option>
-                <option value="bordeaux-gold">פרוכת בורדו וקלף זהב</option>
-                <option value="jerusalem-stone">אבן ירושלמית וזית</option>
-                <option value="parchment">מגילת קלף עתיק</option>
-                <option value="emerald-gold">היכל ירוק עד וזהב</option>
-                <option value="obsidian-marble">שיש כהה וזהב</option>
+                <option value="royal-blue">כחול מלכותי וזהב קלאסי</option>
+                <option value="parchment">כחול עמוק וקלף בהיר נקי</option>
+                <option value="bordeaux-gold">בורדו היכל וזהב</option>
+                <option value="jerusalem-stone">אבן ירושלמית וחום חם</option>
+                <option value="emerald-gold">ירוק היכל וזהב</option>
+                <option value="obsidian-marble">כחול כהה יוקרתי וזהב</option>
               </select>
             </div>
 
@@ -460,7 +460,7 @@
         <div class="panel border rounded-2xl p-5 space-y-5">
           <div class="flex items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg font-black text-amber-400">רקע תמונה ושקיפות על כל המסך</h2>
+              <h2 class="text-lg font-black text-amber-300">רקע תמונה ושקיפות על כל המסך</h2>
               <p class="text-xs sub">הפעל או כבה את תמונת הרקע, בחר תמונה מהמכשיר או השאר את אבני הכותל, ושלוט בבולטות הרקע</p>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
@@ -472,7 +472,7 @@
           <div>
             <div class="flex items-center justify-between text-sm mb-1.5">
               <span class="font-bold">רמת נוכחות / שקיפות רקע</span>
-              <span id="gabai-bg-opacity-label" class="font-mono font-black text-amber-400">70%</span>
+              <span id="gabai-bg-opacity-label" class="font-mono font-black text-amber-300">70%</span>
             </div>
             <input type="range" id="gabai-bg-opacity" min="0" max="95" step="5" value="70"
               class="w-full accent-amber-400 cursor-pointer">
@@ -499,7 +499,7 @@
         <div class="panel border rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between gap-4">
             <div>
-              <h2 class="text-lg font-black text-amber-400">חיסכון / כיבוי מסך אוטומטי בלילה</h2>
+              <h2 class="text-lg font-black text-amber-300">חיסכון / כיבוי מסך אוטומטי בלילה</h2>
               <p class="text-xs sub">שומר על מסך הטלוויזיה וצריכת החשמל בשעות הלילה</p>
             </div>
             <label class="inline-flex items-center gap-2 cursor-pointer">
@@ -531,7 +531,7 @@
       <!-- 9. מנוי וחשבון -->
       <section id="tab-account" class="tab-panel hidden">
         <div class="panel border rounded-2xl p-5 space-y-4">
-          <h2 class="text-lg font-black text-amber-400">פרטי הגבאי, בית הכנסת והמנוי</h2>
+          <h2 class="text-lg font-black text-amber-300">פרטי הגבאי, בית הכנסת והמנוי</h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
             <div class="field border rounded-xl p-3.5">
@@ -541,7 +541,7 @@
 
             <div class="field border rounded-xl p-3.5">
               <div class="text-xs sub">ימים שנותרו למנוי</div>
-              <div id="acc-days-left" class="font-extrabold text-base text-amber-400 mt-0.5">--</div>
+              <div id="acc-days-left" class="font-extrabold text-base text-amber-300 mt-0.5">--</div>
             </div>
 
             <div class="field border rounded-xl p-3.5">
@@ -851,7 +851,7 @@
         ? list.map((p, idx) => `
             <div class="panel border rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div>
-                <div class="font-extrabold text-base">${p.title} <span class="font-mono text-amber-400 mr-2">${p.time}</span></div>
+                <div class="font-extrabold text-base">${p.title} <span class="font-mono text-amber-300 mr-2">${p.time}</span></div>
                 ${p.note ? `<div class="text-xs sub">${p.note}</div>` : ''}
               </div>
               <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
@@ -930,7 +930,7 @@
         ? list.map((l, idx) => `
             <div class="panel border rounded-xl p-3.5 flex items-center justify-between gap-3">
               <div>
-                <div class="font-extrabold text-base text-amber-400">${l.title}</div>
+                <div class="font-extrabold text-base text-amber-300">${l.title}</div>
                 <div class="text-xs sub">${l.rabbi ? l.rabbi + ' • ' : ''}${l.schedule}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
